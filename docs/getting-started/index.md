@@ -45,7 +45,7 @@ The plugin is available for Paper, BungeeCord, Waterfall and Velocity, and has b
 
 The plugin also supports these additional plugins. They are all optional.
 
-/// html | div.grid.cards
+/// html | div.grid.cards.padded
 -   [**PlaceholderAPI**][placeholderapi]{ target="_blank" rel="nofollow" }
     
     ----

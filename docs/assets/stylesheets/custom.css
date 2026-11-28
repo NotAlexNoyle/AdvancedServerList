@@ -257,3 +257,10 @@
 a.modrinth {
     color: #1bd96a;
 }
+
+/* Grid Cards modification */
+.md-typeset .grid.cards.padded > ul > li {
+    display: grid;
+    grid-row: span 10;
+    grid-template-rows: subgrid;
+}
