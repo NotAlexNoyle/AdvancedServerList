@@ -28,7 +28,7 @@ The only information available, which can be used to recognize a player, is thei
 ## How this info is used
 
 The stored IP is only used to retrieve the last associated name and UUID for a player.  
-Said Name and UUID are then used further for resolving plugins (Own and ones from PlaceholderAPI/other plugins).
+Said Name and UUID are then used further for resolving placeholders (Own and ones from PlaceholderAPI/other plugins).
 
 /// note
 Neither PlaceholderAPI nor any other plugin hooking into AdvancedServerList receive the IP.  
