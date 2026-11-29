@@ -14,7 +14,7 @@ They are ordered newest to oldest.
 - Renamed `platform-bukkit` to `platform-paper` to reflect the supported platforms more accurately.
 - Removed `platform-bungeecord` due to BungeeCord no longer being supported by the plugin.
 
-### :octicons-plus-circle-24:{ .changelog-added title="Added" } Added { #v-added }
+### :octicons-plus-circle-24:{ .changelog-added title="Added" } Added { #v5.0.0-added }
 
 - Added Constructor with [`ProfileEntry`][profileentry] argument to [`ProfileEntry.Builder`][profileentry.builder] to create a Builder instance with ProfileEntry values applied.
 
