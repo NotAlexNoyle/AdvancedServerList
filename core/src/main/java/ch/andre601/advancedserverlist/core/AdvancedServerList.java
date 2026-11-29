@@ -244,8 +244,7 @@ public class AdvancedServerList<F>{
     private PlayerHandler resolveHandler(String key){
         return switch(Handler.fromString(key)){
             case JSON -> new JSONPlayerHandler(this);
-            case MYSQL -> new MariaDBPlayerHandler(this, "jdbc:mysql://%s:%d/%s");
-            case MARIADB -> new MariaDBPlayerHandler(this, "jdbc:mariadb://%s:%d/%s");
+            case MYSQL, MARIADB -> new MariaDBPlayerHandler(this);
             case POSTGRESQL -> new PostgreSQLPlayerHandler(this);
             case UNKNOWN -> {
                 plugin().pluginLogger().warn("Received unknown Storage type <white>%s</white>. Defaulting to JSON.", key);
