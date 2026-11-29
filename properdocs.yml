@@ -89,6 +89,13 @@ plugins:
         #
         # Commands page
         'commands/clearcache.md': 'commands/cache/clear.md'
+        #
+        # Old Bukkit API Docs
+        'api/reference/platform-bukkit/ch.andre601.advancedserverlist.api.bukkit/index.md': 'api/reference/platform-paper/ch.andre601.advancedserverlist.api.paper/index.md'
+        'api/reference/platform-bukkit/ch.andre601.advancedserverlist.api.bukkit/postserverlistsetevent.md': 'api/reference/platform-paper/ch.andre601.advancedserverlist.api.paper/postserverlistsetevent.md'
+        'api/reference/platform-bukkit/ch.andre601.advancedserverlist.api.bukkit/preserverlistsetevent.md': 'api/reference/platform-paper/ch.andre601.advancedserverlist.api.paper/preserverlistsetevent.md'
+        'api/reference/platform-bukkit/ch.andre601.advancedserverlist.api.bukkit/bukkitplayer.md': 'api/reference/platform-paper/ch.andre601.advancedserverlist.api.paper/paperplayer.md'
+        'api/reference/platform-bukkit/ch.andre601.advancedserverlist.api.bukkit/bukkitserver.md': 'api/reference/platform-paper/ch.andre601.advancedserverlist.api.paper/paperserver.md'
   - pagenav-generator
   - macros:
       include_dir: docs/.overrides
@@ -219,13 +226,13 @@ nav:
               - api/reference/api/ch.andre601.advancedserverlist.api/profiles/profileentry/builder.md
       - platform-bukkit:
         - api/reference/platform-bukkit/index.md
-        - ch.andre601.advancedserverlist.api.bukkit:
+        - ch.andre601.advancedserverlist.api.paper:
           - events:
-            - api/reference/platform-bukkit/ch.andre601.advancedserverlist.api.bukkit/events/postserverlistsetevent.md
-            - api/reference/platform-bukkit/ch.andre601.advancedserverlist.api.bukkit/events/preserverlistsetevent.md
+            - api/reference/platform-paper/ch.andre601.advancedserverlist.api.paper/events/postserverlistsetevent.md
+            - api/reference/platform-paper/ch.andre601.advancedserverlist.api.bukkit/events/preserverlistsetevent.md
           - objects:
-            - api/reference/platform-bukkit/ch.andre601.advancedserverlist.api.bukkit/objects/bukkitplayer.md
-            - api/reference/platform-bukkit/ch.andre601.advancedserverlist.api.bukkit/objects/bukkitserver.md
+            - api/reference/platform-paper/ch.andre601.advancedserverlist.api.paper/objects/paperplayer.md
+            - api/reference/platform-paper/ch.andre601.advancedserverlist.api.paper/objects/paperserver.md
       - platform-bungeecord:
         - api/reference/platform-bungeecord/index.md
         - ch.andre601.advancedserverlist.api.bungeecord:
