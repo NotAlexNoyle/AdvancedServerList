@@ -91,7 +91,7 @@ plugins:
         'commands/clearcache.md': 'commands/cache/clear.md'
         #
         # Old Bukkit API Docs
-        'api/reference/platform-bukkit/ch.andre601.advancedserverlist.api.bukkit/index.md': 'api/reference/platform-paper/ch.andre601.advancedserverlist.api.paper/index.md'
+        'api/reference/platform-bukkit/index.md': 'api/reference/platform-paper/index.md'
         'api/reference/platform-bukkit/ch.andre601.advancedserverlist.api.bukkit/events/postserverlistsetevent.md': 'api/reference/platform-paper/ch.andre601.advancedserverlist.api.paper/events/postserverlistsetevent.md'
         'api/reference/platform-bukkit/ch.andre601.advancedserverlist.api.bukkit/events/preserverlistsetevent.md': 'api/reference/platform-paper/ch.andre601.advancedserverlist.api.paper/events/preserverlistsetevent.md'
         'api/reference/platform-bukkit/ch.andre601.advancedserverlist.api.bukkit/objects/bukkitplayer.md': 'api/reference/platform-paper/ch.andre601.advancedserverlist.api.paper/objects/paperplayer.md'

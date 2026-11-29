@@ -10,7 +10,6 @@ on:
       - ".forgejo/workflows/pr_preview.yml"
       - "docs/**"
       - "properdocs.yml"
-      - "preview_domains"
       - "requirements.txt"
   workflow_dispatch:
 
