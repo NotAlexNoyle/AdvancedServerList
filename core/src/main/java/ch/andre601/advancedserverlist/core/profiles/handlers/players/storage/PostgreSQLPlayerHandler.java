@@ -12,7 +12,7 @@ import java.sql.SQLException;
 public class PostgreSQLPlayerHandler extends DatabasePlayerHandler{
     
     public PostgreSQLPlayerHandler(AdvancedServerList<?> core){
-        super(core, "org.postgresql.ds.PGSimpleDataSource");
+        super(core, "jdbc:postgresql://%s:%d/%s");
         dependencies();
     }
     

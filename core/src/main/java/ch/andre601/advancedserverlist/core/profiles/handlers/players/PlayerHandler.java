@@ -15,7 +15,7 @@ public abstract class PlayerHandler{
     private final PluginLogger logger;
     
     protected final UUID defaultUUID = UUID.fromString("606e2ff0-ed77-4842-9d6c-e1d3321c7838");
-    protected List<CachedPlayer> players = new CopyOnWriteArrayList<>();
+    protected volatile List<CachedPlayer> players = new CopyOnWriteArrayList<>();
     
     private CachedPlayer defaultPlayer = null;
     

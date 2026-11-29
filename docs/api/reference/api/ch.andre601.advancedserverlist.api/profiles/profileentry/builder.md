@@ -9,6 +9,14 @@ defaults:
 constructors:
   - name: 'Builder'
     description: 'Empty Builder Constructor used to create a new instance of this class.'
+  - name: 'Builder'
+    description: 'Constructor for creating a new Builder instance from an existing [ProfileEntry](index.md). The Builder instance will use the values from the ProfileEntry as its initial values.'
+    parameters:
+      - name: 'entry'
+        description: 'The [ProfileEntry](index.md) to use values from.'
+        type: 'ProfileEntry'
+        attributes:
+          - 'notnull'
   
 methods:
   - name: 'extraPlayersCount'

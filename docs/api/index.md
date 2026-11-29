@@ -30,13 +30,7 @@ Add the following to your `pom.xml`, `build.gradle` or `build.gradle.kts` depend
   <!-- Optional platform dependencies -->
   <dependency>
     <groupId>ch.andre601.asl-api</groupId>
-    <artifactId>platform-bukkit</artifactId>
-    <version>{apiVersion}</version>
-    <scope>provided</scope>
-  </dependency>
-  <dependency>
-    <groupId>ch.andre601.asl-api</groupId>
-    <artifactId>platform-bungeecord</artifactId>
+    <artifactId>platform-paper</artifactId>
     <version>{apiVersion}</version>
     <scope>provided</scope>
   </dependency>

@@ -44,6 +44,7 @@ import ch.andre601.advancedserverlist.core.profiles.handlers.players.Handler;
 import ch.andre601.advancedserverlist.core.profiles.handlers.players.PlayerHandler;
 import ch.andre601.advancedserverlist.core.profiles.handlers.players.storage.JSONPlayerHandler;
 import ch.andre601.advancedserverlist.core.profiles.handlers.players.storage.MariaDBPlayerHandler;
+import ch.andre601.advancedserverlist.core.profiles.handlers.players.storage.MySQLDBPlayerHandler;
 import ch.andre601.advancedserverlist.core.profiles.handlers.players.storage.PostgreSQLPlayerHandler;
 import ch.andre601.expressionparser.DefaultExpressionParserEngine;
 import org.incendo.cloud.CommandManager;
@@ -244,7 +245,8 @@ public class AdvancedServerList<F>{
     private PlayerHandler resolveHandler(String key){
         return switch(Handler.fromString(key)){
             case JSON -> new JSONPlayerHandler(this);
-            case MYSQL, MARIADB -> new MariaDBPlayerHandler(this);
+            case MYSQL -> new MySQLDBPlayerHandler(this);
+            case MARIADB -> new MariaDBPlayerHandler(this);
             case POSTGRESQL -> new PostgreSQLPlayerHandler(this);
             case UNKNOWN -> {
                 plugin().pluginLogger().warn("Received unknown Storage type <white>%s</white>. Defaulting to JSON.", key);

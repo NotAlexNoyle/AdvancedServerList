@@ -163,12 +163,12 @@ storage:
   #
   type: 'json'
   #
-  # The URL/IP to connect to for the database.
+  # The Host (IP/Domain) to connect to for the database.
   # Only used if the storage type is set to anything but json.
   #
   # Default: localhost
   #
-  url: 'localhost'
+  host: 'localhost'
   #
   # The port to use when connecting to the Database.
   # Only used if the storage type is set to anything but json.

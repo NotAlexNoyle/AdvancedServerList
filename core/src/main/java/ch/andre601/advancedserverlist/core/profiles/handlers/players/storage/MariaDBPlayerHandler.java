@@ -6,7 +6,7 @@ import ch.andre601.advancedserverlist.core.profiles.handlers.players.DatabasePla
 public class MariaDBPlayerHandler extends DatabasePlayerHandler{
     
     public MariaDBPlayerHandler(AdvancedServerList<?> core){
-        super(core, "org.mariadb.jdbc.MariaDbDataSource");
+        super(core, "jdbc:mariadb://%s:%d/%s");
         dependencies();
     }
     

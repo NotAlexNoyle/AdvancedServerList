@@ -44,7 +44,7 @@
         <plugin.version>6.0.0</plugin.version>
         <plugin.description>Create multiple Server lists based on conditions.</plugin.description>
         
-        <api.version>5.0.0-b2</api.version>
+        <api.version>5.0.0</api.version>
 
         <!-- Adventure versions -->
         <dependency.adventure-api>5.2.0</dependency.adventure-api>

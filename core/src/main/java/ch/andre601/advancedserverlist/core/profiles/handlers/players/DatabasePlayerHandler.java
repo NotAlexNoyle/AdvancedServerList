@@ -4,7 +4,6 @@ import ch.andre601.advancedserverlist.core.AdvancedServerList;
 import ch.andre601.advancedserverlist.core.objects.CachedPlayer;
 import com.zaxxer.hikari.HikariConfig;
 import com.zaxxer.hikari.HikariDataSource;
-import com.zaxxer.hikari.pool.HikariPool;
 import org.flywaydb.core.Flyway;
 import org.flywaydb.core.api.FlywayException;
 import org.jspecify.annotations.NonNull;
@@ -23,12 +22,12 @@ public abstract class DatabasePlayerHandler extends PlayerHandler{
     protected final List<Dependency> dependencies = new ArrayList<>();
     
     private final ScheduledExecutorService scheduler = Executors.newSingleThreadScheduledExecutor(new PlayerCacheThreadFactory());
-    private final String dataSourceClass;
+    private final String dataSourceUrl;
     private HikariDataSource dataSource;
     
-    public DatabasePlayerHandler(AdvancedServerList<?> core, String dataSourceClass){
+    public DatabasePlayerHandler(AdvancedServerList<?> core, String dataSourceUrl){
         super(core);
-        this.dataSourceClass = dataSourceClass;
+        this.dataSourceUrl = dataSourceUrl;
     }
     
     @Override
@@ -108,7 +107,7 @@ public abstract class DatabasePlayerHandler extends PlayerHandler{
     }
     
     @Override
-    public boolean remove(CachedPlayer player){
+    public synchronized boolean remove(CachedPlayer player){
         if(dataSource == null)
             return false;
         
@@ -141,18 +140,20 @@ public abstract class DatabasePlayerHandler extends PlayerHandler{
         try{
             HikariConfig config = new HikariConfig();
             
-            config.setDataSourceClassName(dataSourceClass);
+            config.setJdbcUrl(String.format(
+                dataSourceUrl,
+                core().fileHandler().getString("localhost", "storage", "host"),
+                core().fileHandler().getLong(3306, 1, "storage", "port"),
+                core().fileHandler().getString("playercache", "storage", "name")
+            ));
             config.setUsername(core().fileHandler().getString("root", "storage", "username"));
             config.setPassword(core().fileHandler().getString("", "storage", "password"));
-            config.addDataSourceProperty("serverName", core().fileHandler().getString("localhost", "storage", "url"));
-            config.addDataSourceProperty("portNumber", core().fileHandler().getLong(3306, 1, "storage", "port"));
-            config.addDataSourceProperty("databaseName", core().fileHandler().getString("playercache", "storage", "name"));
             
             this.dataSource = new HikariDataSource(config);
             
             return true;
-        }catch(HikariPool.PoolInitializationException ex){
-            logger().warn("Encountered a PoolInitializationException while setting up Database connection.");
+        }catch(RuntimeException ex){
+            logger().warn("Encountered a RuntimeException while setting up Database connection.");
             if(core().fileHandler().getBoolean("debug"))
                 logger().warn("Exception:", ex);
             
