@@ -92,10 +92,10 @@ plugins:
         #
         # Old Bukkit API Docs
         'api/reference/platform-bukkit/ch.andre601.advancedserverlist.api.bukkit/index.md': 'api/reference/platform-paper/ch.andre601.advancedserverlist.api.paper/index.md'
-        'api/reference/platform-bukkit/ch.andre601.advancedserverlist.api.bukkit/postserverlistsetevent.md': 'api/reference/platform-paper/ch.andre601.advancedserverlist.api.paper/postserverlistsetevent.md'
-        'api/reference/platform-bukkit/ch.andre601.advancedserverlist.api.bukkit/preserverlistsetevent.md': 'api/reference/platform-paper/ch.andre601.advancedserverlist.api.paper/preserverlistsetevent.md'
-        'api/reference/platform-bukkit/ch.andre601.advancedserverlist.api.bukkit/bukkitplayer.md': 'api/reference/platform-paper/ch.andre601.advancedserverlist.api.paper/paperplayer.md'
-        'api/reference/platform-bukkit/ch.andre601.advancedserverlist.api.bukkit/bukkitserver.md': 'api/reference/platform-paper/ch.andre601.advancedserverlist.api.paper/paperserver.md'
+        'api/reference/platform-bukkit/ch.andre601.advancedserverlist.api.bukkit/events/postserverlistsetevent.md': 'api/reference/platform-paper/ch.andre601.advancedserverlist.api.paper/events/postserverlistsetevent.md'
+        'api/reference/platform-bukkit/ch.andre601.advancedserverlist.api.bukkit/events/preserverlistsetevent.md': 'api/reference/platform-paper/ch.andre601.advancedserverlist.api.paper/events/preserverlistsetevent.md'
+        'api/reference/platform-bukkit/ch.andre601.advancedserverlist.api.bukkit/objects/bukkitplayer.md': 'api/reference/platform-paper/ch.andre601.advancedserverlist.api.paper/objects/paperplayer.md'
+        'api/reference/platform-bukkit/ch.andre601.advancedserverlist.api.bukkit/objects/bukkitserver.md': 'api/reference/platform-paper/ch.andre601.advancedserverlist.api.paper/objects/paperserver.md'
   - pagenav-generator
   - macros:
       include_dir: docs/.overrides
@@ -224,12 +224,12 @@ nav:
             - ProfileEntry:
               - api/reference/api/ch.andre601.advancedserverlist.api/profiles/profileentry/index.md
               - api/reference/api/ch.andre601.advancedserverlist.api/profiles/profileentry/builder.md
-      - platform-bukkit:
-        - api/reference/platform-bukkit/index.md
+      - platform-paper:
+        - api/reference/platform-paper/index.md
         - ch.andre601.advancedserverlist.api.paper:
           - events:
             - api/reference/platform-paper/ch.andre601.advancedserverlist.api.paper/events/postserverlistsetevent.md
-            - api/reference/platform-paper/ch.andre601.advancedserverlist.api.bukkit/events/preserverlistsetevent.md
+            - api/reference/platform-paper/ch.andre601.advancedserverlist.api.paper/events/preserverlistsetevent.md
           - objects:
             - api/reference/platform-paper/ch.andre601.advancedserverlist.api.paper/objects/paperplayer.md
             - api/reference/platform-paper/ch.andre601.advancedserverlist.api.paper/objects/paperserver.md
