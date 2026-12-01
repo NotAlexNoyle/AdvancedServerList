@@ -45,9 +45,10 @@
         
         <plugin.config.version>11</plugin.config.version>
 
-        <!-- CodeMC has no containers available, which the tests -->
-        <!-- would require, so we skip the tests for this reason -->
-        <skipTests>true</skipTests>
+        <!-- Used for the Codeberg Woodpecker-CI instance, so that we can  -->
+        <!-- skip tests there with -DskipTests=true, as it could otherwise -->
+        <!-- cause too much load on their backend for a release.           -->
+        <skipTests>false</skipTests>
     </properties>
 
     <dependencyManagement>

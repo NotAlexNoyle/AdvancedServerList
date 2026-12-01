@@ -15,7 +15,7 @@ steps:
       DISCORD_WEBHOOK_URL:
         from_secret: discord_webhook_url
     commands:
-      - mvn clean install
+      - mvn clean package -DskipTests=true
       - cd version-uploader/target
       - mv VersionUploader.jar ../../
       - cd ../../
