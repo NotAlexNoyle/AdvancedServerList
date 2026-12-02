@@ -40,6 +40,20 @@ Add the following to your `pom.xml`, `build.gradle` or `build.gradle.kts` depend
     <version>{apiVersion}</version>
     <scope>provided</scope>
   </dependency>
+
+  <!-- Deprecated and no longer updated! -->
+  <dependency>
+    <groupId>ch.andre601.asl-api</groupId>
+    <artifactId>platform-bukkit</artifactId>
+    <version>4.1.1</version>
+    <scope>provided</scope>
+  </dependency>
+  <dependency>
+    <groupId>ch.andre601.asl-api</groupId>
+    <artifactId>platform-bungeecord</artifactId>
+    <version>4.1.1</version>
+    <scope>provided</scope>
+  </dependency>
 </dependencies>
 ```
 ///
@@ -54,9 +68,12 @@ dependencies {
     compileOnly 'ch.andre601.asl-api:api:{apiVersion}'
     
     // Optional platform dependencies
-    compileOnly 'ch.andre601.asl-api:platform-bukkit:{apiVersion}'
-    compileOnly 'ch.andre601.asl-api:platform-bungeecord:{apiVersion}'
+    compileOnly 'ch.andre601.asl-api:platform-paper:{apiVersion}'
     compileOnly 'ch.andre601.asl-api:platform-velocity:{apiVersion}'
+
+    // Deprecated and no longer updated!
+    compileOnly 'ch.andre601.asl-api:platform-bukkit:4.1.1'
+    compileOnly 'ch.andre601.asl-api:platform-bungeecord:4.1.1'
 }
 ```
 ///
@@ -71,9 +88,12 @@ dependencies {
     compileOnly("ch.andre601.asl-api:api:{apiVersion}")
     
     // Optional platform dependencies
-    compileOnly("ch.andre601.asl-api:platform-bukkit:{apiVersion}")
-    compileOnly("ch.andre601.asl-api:platform-bungeecord:{apiVersion}")
+    compileOnly("ch.andre601.asl-api:platform-paper:{apiVersion}")
     compileOnly("ch.andre601.asl-api:platform-velocity:{apiVersion}")
+
+    // Deprecated and no longer updated!
+    compileOnly("ch.andre601.asl-api:platform-bukkit:4.1.1")
+    compileOnly("ch.andre601.asl-api:platform-bungeecord:4.1.1")
 }
 ```
 ///
