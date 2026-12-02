@@ -1,10 +1,8 @@
 package ch.andre601.advancedserverlist.core;
 
-import ch.andre601.advancedserverlist.core.objects.CachedPlayer;
 import ch.andre601.advancedserverlist.core.profiles.handlers.players.Queries;
 import com.zaxxer.hikari.HikariConfig;
 import com.zaxxer.hikari.HikariDataSource;
-import org.junit.jupiter.api.Test;
 import org.postgresql.ds.PGSimpleDataSource;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
@@ -23,6 +21,7 @@ public class PostgresDBStorageTests extends AbstractDatabaseStorageTests{
     
     @Override
     protected void setupDatabase(){
+        logger.info("Setting up PostgreSQL Database...");
         PGSimpleDataSource source = new PGSimpleDataSource();
         source.setURL(database.getJdbcUrl());
         source.setUser(database.getUsername());
@@ -34,27 +33,12 @@ public class PostgresDBStorageTests extends AbstractDatabaseStorageTests{
         this.dataSource = new HikariDataSource(config);
         
         assertTrue(setupFlyway(), "Flyway setup failed.");
+        
+        logger.info("PostgreSQL Database setup complete!");
     }
     
-    @Test
-    void testPlayerAddPersistence(){
-        CachedPlayer player = player();
-        
-        assertTrue(add(player, Queries.INSERT_PLAYER_POSTGRES));
-        
-        assertEquals(player, get());
-    }
-    
-    @Test
-    void testPlayerRemove(){
-        CachedPlayer player = player();
-        
-        assertTrue(add(player, Queries.INSERT_PLAYER_POSTGRES));
-        
-        assertEquals(player, get());
-        
-        assertTrue(remove(player));
-        
-        assertNull(get());
+    @Override
+    protected Queries insertQuery(){
+        return Queries.INSERT_PLAYER_POSTGRES;
     }
 }

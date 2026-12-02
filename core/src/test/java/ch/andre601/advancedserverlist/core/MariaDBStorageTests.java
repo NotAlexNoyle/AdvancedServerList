@@ -1,10 +1,8 @@
 package ch.andre601.advancedserverlist.core;
 
-import ch.andre601.advancedserverlist.core.objects.CachedPlayer;
 import ch.andre601.advancedserverlist.core.profiles.handlers.players.Queries;
 import com.zaxxer.hikari.HikariConfig;
 import com.zaxxer.hikari.HikariDataSource;
-import org.junit.jupiter.api.Test;
 import org.mariadb.jdbc.MariaDbDataSource;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
@@ -25,6 +23,7 @@ public class MariaDBStorageTests extends AbstractDatabaseStorageTests{
     
     @Override
     protected void setupDatabase() throws SQLException{
+        logger.info("Setting up MariaDB Database...");
         MariaDbDataSource source = new MariaDbDataSource();
         source.setUrl(database.getJdbcUrl());
         source.setUser(database.getUsername());
@@ -36,27 +35,12 @@ public class MariaDBStorageTests extends AbstractDatabaseStorageTests{
         this.dataSource = new HikariDataSource(config);
         
         assertTrue(setupFlyway(), "Flyway setup failed.");
+        
+        logger.info("MariaDB Database setup complete!");
     }
     
-    @Test
-    void testPlayerAddPersistence(){
-        CachedPlayer player = player();
-        
-        assertTrue(add(player, Queries.INSERT_PLAYER_MYSQL));
-        
-        assertEquals(player, get());
-    }
-    
-    @Test
-    void testPlayerRemove(){
-        CachedPlayer player = player();
-        
-        assertTrue(add(player, Queries.INSERT_PLAYER_MYSQL));
-        
-        assertEquals(player, get());
-        
-        assertTrue(remove(player));
-        
-        assertNull(get());
+    @Override
+    protected Queries insertQuery(){
+        return Queries.INSERT_PLAYER_MYSQL;
     }
 }

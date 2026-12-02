@@ -28,6 +28,10 @@ public enum Queries{
         this.query = query;
     }
     
+    public String getQuery(){
+        return query;
+    }
+    
     public PreparedStatement statement(Connection connection) throws SQLException{
         return connection.prepareStatement(this.query);
     }
