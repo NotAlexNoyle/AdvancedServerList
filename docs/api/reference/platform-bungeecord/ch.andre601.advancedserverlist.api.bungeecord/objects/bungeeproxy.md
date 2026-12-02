@@ -22,3 +22,8 @@ inherits:
 ---
 
 # <api__interface></api__interface> BungeeProxy
+
+/// warning | Module removed
+The BungeeCord Module was removed in v5.  
+This reference remains for documentation purposes, but any support for it is **not** provided!
+///

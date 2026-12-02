@@ -7,9 +7,20 @@ icon: octicons/log-24
 This page lists the recent changes made towards the AdvancedServerListAPI.  
 They are ordered newest to oldest.
 
+## v5.0.0 { #v5.0.0 }
+
+### :octicons-alert-24:{ .changelog-breaking title="Breaking Changes" } Breaking Changes { #v5.0.0-breaking }
+
+- Renamed `platform-bukkit` to `platform-paper` to reflect the supported platforms more accurately.
+- Removed `platform-bungeecord` due to BungeeCord no longer being supported by the plugin.
+
+### :octicons-plus-circle-24:{ .changelog-added title="Added" } Added { #v5.0.0-added }
+
+- Added Constructor with [`ProfileEntry`][profileentry] argument to [`ProfileEntry.Builder`][profileentry.builder] to create a Builder instance with ProfileEntry values applied.
+
 ## v4.1.0 { #v4.1.0 }
 
-### :octicons-plus-circle-24:{ .changelog-added title="Added" } Added { #v-added }
+### :octicons-plus-circle-24:{ .changelog-added title="Added" } Added { #v4.1.0-added }
 
 - New setter method added to [`ProfileEntry.Builder`][profileentry.builder] class:
     - [`hidePlayersHoverEnabled(NullBool)`][hidePlayersHoverEnabled]

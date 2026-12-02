@@ -29,6 +29,11 @@ methods:
 
 # <api__class></api__class> PostServerListSetEvent
 
+/// warning | Module removed
+The BungeeCord Module was removed in v5.  
+This reference remains for documentation purposes, but any support for it is **not** provided!
+///
+
 Called **after** the plugin has updated the Server List.
 
 The provided [`ProfileEntry`](#getentry) may be null due to the PingEvent handling being cancelled (i.e. due to a invalid protocol or due to the [`PreServerListSetEvent`](preserverlistsetevent.md) being cancelled).  

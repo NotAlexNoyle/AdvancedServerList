@@ -41,10 +41,10 @@
         
         <project.build.build_id/>
         
-        <plugin.version>5.9.1</plugin.version>
+        <plugin.version>6.0.0</plugin.version>
         <plugin.description>Create multiple Server lists based on conditions.</plugin.description>
         
-        <api.version>4.1.1</api.version>
+        <api.version>5.0.0</api.version>
 
         <!-- Adventure versions -->
         <dependency.adventure-api>5.2.0</dependency.adventure-api>
@@ -55,10 +55,15 @@
         <dependency.configurate-yaml>4.2.0</dependency.configurate-yaml>
         <!-- Cloud versions -->
         <dependency.cloud-annotations>2.1.0</dependency.cloud-annotations>
-        <dependency.cloud-bungee>2.0.0-beta.17</dependency.cloud-bungee>
         <dependency.cloud-paper>2.0.1</dependency.cloud-paper>
         <dependency.cloud-velocity>2.0.1</dependency.cloud-velocity>
         <dependency.cloud-minecraft-extras>2.0.1</dependency.cloud-minecraft-extras>
+        <!-- Database stuff -->
+        <dependency.hikaricp>7.1.0</dependency.hikaricp>
+        <dependency.mariadb>3.5.11</dependency.mariadb>
+        <dependency.postgres>42.7.14</dependency.postgres>
+        <!-- Flyway + drivers -->
+        <dependency.flyway>13.12.2</dependency.flyway>
     </properties>
     
     <profiles>

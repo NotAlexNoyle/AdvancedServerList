@@ -86,6 +86,16 @@ plugins:
         #
         # Addons page
         'addons/banplugins.md': 'addons/first-party/banplugins.md'
+        #
+        # Commands page
+        'commands/clearcache.md': 'commands/cache/clear.md'
+        #
+        # Old Bukkit API Docs
+        'api/reference/platform-bukkit/index.md': 'api/reference/platform-paper/index.md'
+        'api/reference/platform-bukkit/ch.andre601.advancedserverlist.api.bukkit/events/postserverlistsetevent.md': 'api/reference/platform-paper/ch.andre601.advancedserverlist.api.paper/events/postserverlistsetevent.md'
+        'api/reference/platform-bukkit/ch.andre601.advancedserverlist.api.bukkit/events/preserverlistsetevent.md': 'api/reference/platform-paper/ch.andre601.advancedserverlist.api.paper/events/preserverlistsetevent.md'
+        'api/reference/platform-bukkit/ch.andre601.advancedserverlist.api.bukkit/objects/bukkitplayer.md': 'api/reference/platform-paper/ch.andre601.advancedserverlist.api.paper/objects/paperplayer.md'
+        'api/reference/platform-bukkit/ch.andre601.advancedserverlist.api.bukkit/objects/bukkitserver.md': 'api/reference/platform-paper/ch.andre601.advancedserverlist.api.paper/objects/paperserver.md'
   - pagenav-generator
   - macros:
       include_dir: docs/.overrides
@@ -141,7 +151,10 @@ nav:
     - Tutorials: getting-started/tutorials.md
   - Commands:
     - commands/index.md
-    - commands/clearcache.md
+    - /asl cache:
+      - commands/cache/index.md
+      - commands/cache/clear.md
+      - commands/cache/remove.md
     - commands/help.md
     - commands/migrate.md
     - /asl profiles:
@@ -211,15 +224,15 @@ nav:
             - ProfileEntry:
               - api/reference/api/ch.andre601.advancedserverlist.api/profiles/profileentry/index.md
               - api/reference/api/ch.andre601.advancedserverlist.api/profiles/profileentry/builder.md
-      - platform-bukkit:
-        - api/reference/platform-bukkit/index.md
-        - ch.andre601.advancedserverlist.api.bukkit:
+      - platform-paper:
+        - api/reference/platform-paper/index.md
+        - ch.andre601.advancedserverlist.api.paper:
           - events:
-            - api/reference/platform-bukkit/ch.andre601.advancedserverlist.api.bukkit/events/postserverlistsetevent.md
-            - api/reference/platform-bukkit/ch.andre601.advancedserverlist.api.bukkit/events/preserverlistsetevent.md
+            - api/reference/platform-paper/ch.andre601.advancedserverlist.api.paper/events/postserverlistsetevent.md
+            - api/reference/platform-paper/ch.andre601.advancedserverlist.api.paper/events/preserverlistsetevent.md
           - objects:
-            - api/reference/platform-bukkit/ch.andre601.advancedserverlist.api.bukkit/objects/bukkitplayer.md
-            - api/reference/platform-bukkit/ch.andre601.advancedserverlist.api.bukkit/objects/bukkitserver.md
+            - api/reference/platform-paper/ch.andre601.advancedserverlist.api.paper/objects/paperplayer.md
+            - api/reference/platform-paper/ch.andre601.advancedserverlist.api.paper/objects/paperserver.md
       - platform-bungeecord:
         - api/reference/platform-bungeecord/index.md
         - ch.andre601.advancedserverlist.api.bungeecord:
@@ -245,3 +258,5 @@ nav:
       - LuckPerms: addons/first-party/luckperms.md
     - Third-party:
       - SayanVanish: addons/third-party/sayanvanish.md
+  - Disclaimer:
+    - disclaimer/index.md
