@@ -75,7 +75,7 @@
                 </property>
             </activation>
             <properties>
-                <project.build.build_id>_${env.BUILD_NUMBER}</project.build.build_id>
+                <project.build.build_id>+${env.BUILD_NUMBER}</project.build.build_id>
             </properties>
         </profile>
     </profiles>
