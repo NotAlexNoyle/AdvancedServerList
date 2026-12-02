@@ -145,7 +145,7 @@ public abstract class AbstractDatabaseStorageTests{
     
     @Test
     void testPlayerDataUpdate(){
-        logger.info("------------< TEST #1: Player Update Data >------------");
+        logger.info("------------< TEST #2: Player Update Data >------------");
         
         CachedPlayer player = player();
         
