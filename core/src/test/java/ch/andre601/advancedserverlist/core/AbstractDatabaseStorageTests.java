@@ -108,11 +108,12 @@ public abstract class AbstractDatabaseStorageTests{
     }
     
     protected CachedPlayer player(){
-        return player("127.0.0.1", "Test");
+        return player("127.0.0.1", "Test", UUID.randomUUID());
     }
     
-    protected CachedPlayer player(String ip, String name){
-        return new CachedPlayer(ip, name, UUID.randomUUID());
+    protected CachedPlayer player(String ip, String name, UUID uuid){
+        logger.info("Created CachedPlayer[ip={}, name={}, uuid={}]", ip, name, uuid.toString());
+        return new CachedPlayer(ip, name, uuid);
     }
     
     @BeforeEach
@@ -129,37 +130,64 @@ public abstract class AbstractDatabaseStorageTests{
     
     @Test
     void testPlayerAddPersistence(){
-        logger.info("==== TEST: Player Add Persistence [Start] ====");
+        logger.info("--------------< TEST #1: Player Add >--------------");
         
         CachedPlayer player = player();
-        logger.info("Testing with Player {}", player.toString());
         
+        logger.info("1.1 Adding Player");
         assertTrue(add(player, insertQuery()));
-        logger.info("Player added. Testing persistence...");
         
+        logger.info("1.2 Retrieving Player");
         assertEquals(player, get());
-        logger.info("==== TEST: Player Add Persistence [End] ====");
+        
+        logger.info("---------------------< [1/3] >---------------------");
+    }
+    
+    @Test
+    void testPlayerDataUpdate(){
+        logger.info("----------< TEST #1: Player Update Data >----------");
+        
+        CachedPlayer player = player();
+        
+        logger.info("2.1 Adding Player");
+        assertTrue(add(player, insertQuery()));
+        
+        logger.info("2.2 Testing Player Equality");
+        assertEquals(player, get());
+        
+        logger.info("2.3 Update Player with new Name and UUID");
+        String name = "Test2";
+        UUID uuid = UUID.randomUUID();
+        
+        CachedPlayer newPlayer = player("127.0.0.1", name, uuid);
+        assertTrue(add(newPlayer, insertQuery()));
+        
+        logger.info("2.4 Testing new Player Equality");
+        CachedPlayer cached = get();
+        assertEquals(newPlayer, cached);
+        assertNotEquals(player, cached);
+        
+        logger.info("---------------------< [2/3] >---------------------");
     }
     
     @Test
     void testPlayerRemove(){
-        logger.info("==== TEST: Player Remove [Start] ====");
+        logger.info("------------< TEST #3: Player Remove >-------------");
         
         CachedPlayer player = player();
-        logger.info("Testing with Player {}", player);
         
+        logger.info("3.1 Adding Player");
         assertTrue(add(player, insertQuery()));
-        logger.info("Player added. Ensuring existence in Database...");
         
+        logger.info("3.2 Testing Player Equality");
         assertEquals(player, get());
-        logger.info("Player in Database. Testing removal...");
         
+        logger.info("3.3 Remove Player");
         assertTrue(remove(player));
-        logger.info("Player removed. Testing Database emptiness...");
         
+        logger.info("3.4 Test Database emptiness");
         assertNull(get());
-        logger.info("Database empty!");
         
-        logger.info("==== TEST: Player Remove [End] ====");
+        logger.info("---------------------< [3/3] >---------------------");
     }
 }
