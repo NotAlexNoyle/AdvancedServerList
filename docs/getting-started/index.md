@@ -622,9 +622,7 @@ configVersion: 11
 
 There are certain files and folders that get created when certain events happen:
 
-- A `playercache.json` file will be created on plugin shutdown containing a collection of IPs, UUIDs and Player names for every player that joined the server while AdvancedServerList was running.  
-    This file is used to identify a player through their last used IP, to replace placeholders such as `${player name}` or `${player uuid}` with their respective values using the cached data.  
-    This file is not created, used, nor updated when `disableCache` is set to `true` in the config.yml
+- A `playercache.json` on shutdown, when the `storage -> type` option is set to `json`.
 - A `backups` folder containing old config.yml files.  
     This folder is created when AdvancedServerList migrates your old config to a new version. This allows you to transfer settings over in case the migration didn't work properly.  
     Each backup will have the name pattern `config-<date>.yml` with `<date>` being the date and time of when this file has been created.
