@@ -130,7 +130,7 @@ public abstract class AbstractDatabaseStorageTests{
     
     @Test
     void testPlayerAddPersistence(){
-        logger.info("--------------< TEST #1: Player Add >--------------");
+        logger.info("----------------< TEST #1: Player Add >----------------");
         
         CachedPlayer player = player();
         
@@ -140,12 +140,12 @@ public abstract class AbstractDatabaseStorageTests{
         logger.info("1.2 Retrieving Player");
         assertEquals(player, get());
         
-        logger.info("---------------------< [1/3] >---------------------");
+        logger.info("------------------------[ 1/3 ]------------------------");
     }
     
     @Test
     void testPlayerDataUpdate(){
-        logger.info("----------< TEST #1: Player Update Data >----------");
+        logger.info("------------< TEST #1: Player Update Data >------------");
         
         CachedPlayer player = player();
         
@@ -167,12 +167,12 @@ public abstract class AbstractDatabaseStorageTests{
         assertEquals(newPlayer, cached);
         assertNotEquals(player, cached);
         
-        logger.info("---------------------< [2/3] >---------------------");
+        logger.info("------------------------[ 2/3 ]------------------------");
     }
     
     @Test
     void testPlayerRemove(){
-        logger.info("------------< TEST #3: Player Remove >-------------");
+        logger.info("--------------< TEST #3: Player Remove >---------------");
         
         CachedPlayer player = player();
         
@@ -188,6 +188,6 @@ public abstract class AbstractDatabaseStorageTests{
         logger.info("3.4 Test Database emptiness");
         assertNull(get());
         
-        logger.info("---------------------< [3/3] >---------------------");
+        logger.info("------------------------[ 3/3 ]------------------------");
     }
 }
