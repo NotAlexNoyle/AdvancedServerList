@@ -259,6 +259,10 @@ public class PaperCore extends JavaPlugin implements PluginCore<CachedServerIcon
         List<? extends Player> players = new ArrayList<>(world == null ? getServer().getOnlinePlayers() : world.getPlayers());
         
         players.removeIf(player -> {
+            // MetadataValue is deprecated, but we cannot use alternatives like `canSee`, as it
+            // requires a Player (Not even OfflinePlayer), which we simply cannot obtain.
+            // And supporting X Vanish plugin API's just isn't doable here...
+            //noinspection deprecation
             for(MetadataValue metadata : player.getMetadata("vanished")){
                 if(metadata.asBoolean())
                     return true;
