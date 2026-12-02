@@ -129,7 +129,7 @@ public abstract class AbstractDatabaseStorageTests{
     
     @Test
     void testPlayerAddPersistence(){
-        logger.info("Starting Player Add Persistence test...");
+        logger.info("==== TEST: Player Add Persistence [Start] ====");
         
         CachedPlayer player = player();
         logger.info("Testing with Player {}", player.toString());
@@ -138,12 +138,12 @@ public abstract class AbstractDatabaseStorageTests{
         logger.info("Player added. Testing persistence...");
         
         assertEquals(player, get());
-        logger.info("Player Add Persistence test complete!");
+        logger.info("==== TEST: Player Add Persistence [End] ====");
     }
     
     @Test
     void testPlayerRemove(){
-        logger.info("Starting Player Remove test...");
+        logger.info("==== TEST: Player Remove [Start] ====");
         
         CachedPlayer player = player();
         logger.info("Testing with Player {}", player);
@@ -160,6 +160,6 @@ public abstract class AbstractDatabaseStorageTests{
         assertNull(get());
         logger.info("Database empty!");
         
-        logger.info("Player Remove test complete!");
+        logger.info("==== TEST: Player Remove [End] ====");
     }
 }
