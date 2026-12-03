@@ -61,9 +61,9 @@
         <!-- Database stuff -->
         <dependency.hikaricp>7.1.0</dependency.hikaricp>
         <dependency.mariadb>3.5.11</dependency.mariadb>
-        <dependency.postgres>42.7.14</dependency.postgres>
+        <dependency.postgres>42.7.15</dependency.postgres>
         <!-- Flyway + drivers -->
-        <dependency.flyway>13.12.2</dependency.flyway>
+        <dependency.flyway>13.13.0</dependency.flyway>
     </properties>
     
     <profiles>
