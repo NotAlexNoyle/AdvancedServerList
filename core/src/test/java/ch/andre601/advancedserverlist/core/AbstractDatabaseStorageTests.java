@@ -15,7 +15,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.util.UUID;
+import java.util.*;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -28,26 +28,19 @@ public abstract class AbstractDatabaseStorageTests{
     
     protected abstract Queries insertQuery();
     
-    protected boolean setupFlyway(){
+    protected void setupFlyway() throws FlywayException{
         logger.info("Setting up Flyway...");
-        try{
-            Flyway.configure()
-                .dataSource(dataSource)
-                .locations("db_migrations")
-                .loggers("slf4j")
-                .validateMigrationNaming(true)
-                .failOnMissingLocations(true)
-                .load()
-                .migrate();
-            
-            return true;
-        }catch(FlywayException ex){
-            logger.error("Flyway setup failed!", ex);
-            return false;
-        }
+        Flyway.configure()
+            .dataSource(dataSource)
+            .locations("db_migrations")
+            .loggers("slf4j")
+            .validateMigrationNaming(true)
+            .failOnMissingLocations(true)
+            .load()
+            .migrate();
     }
     
-    protected boolean add(CachedPlayer player, Queries query){
+    protected boolean add(CachedPlayer player, Queries query) throws SQLException{
         logger.info("Adding player with query '{}' and Player {}...", query.getQuery(), player);
         try(Connection connection = dataSource.getConnection();
             PreparedStatement statement = query.statement(connection)){
@@ -56,14 +49,13 @@ public abstract class AbstractDatabaseStorageTests{
             statement.setString(3, player.name());
             
             return statement.executeUpdate() != 0;
-        }catch(SQLException ex){
-            logger.error("Query Add action failed!", ex);
-            return false;
         }
     }
     
-    protected CachedPlayer get(){
+    protected List<CachedPlayer> get() throws SQLException{
         logger.info("Getting players with query '{}'...", Queries.GET_PLAYERS.getQuery());
+        
+        List<CachedPlayer> players = new ArrayList<>();
         try(Connection connection = dataSource.getConnection();
             PreparedStatement statement = Queries.GET_PLAYERS.statement(connection)){
             try(ResultSet set = statement.executeQuery()){
@@ -75,35 +67,28 @@ public abstract class AbstractDatabaseStorageTests{
                         continue;
                     }
                     
-                    CachedPlayer fetched = new CachedPlayer(
+                    players.add(new CachedPlayer(
                         set.getString("ip"),
                         set.getString("name"),
                         uuid
-                    );
-                    
-                    logger.info("Retrieved Player {}", fetched);
-                    return fetched;
+                    ));
                 }
-                
-                logger.info("No player retrieved. Returning null...");
-                return null;
             }
-        }catch(SQLException ex){
-            logger.error("Query Get action failed!", ex);
-            return null;
         }
+        
+        if(players.isEmpty())
+            logger.info("No players retrieved.");
+        
+        return players;
     }
     
-    protected boolean remove(CachedPlayer player){
+    protected boolean remove(CachedPlayer player) throws SQLException{
         logger.info("Removing Player {} with Query '{}'...", player, Queries.REMOVE_PLAYER.getQuery());
         try(Connection connection = dataSource.getConnection();
             PreparedStatement statement = Queries.REMOVE_PLAYER.statement(connection)){
             statement.setString(1, player.uuid().toString());
             
             return statement.executeUpdate() != 0;
-        }catch(SQLException ex){
-            logger.error("Query Remove action failed!", ex);
-            return false;
         }
     }
     
@@ -111,9 +96,17 @@ public abstract class AbstractDatabaseStorageTests{
         return player("127.0.0.1", "Test", UUID.randomUUID());
     }
     
+    protected CachedPlayer player(String ip){
+        return player(ip, "Test", UUID.randomUUID());
+    }
+    
     protected CachedPlayer player(String ip, String name, UUID uuid){
         logger.info("Created CachedPlayer[ip={}, name={}, uuid={}]", ip, name, uuid.toString());
         return new CachedPlayer(ip, name, uuid);
+    }
+    
+    protected CachedPlayer getFirst() throws SQLException{
+        return get().stream().findFirst().orElse(null);
     }
     
     @BeforeEach
@@ -129,7 +122,7 @@ public abstract class AbstractDatabaseStorageTests{
     }
     
     @Test
-    void testPlayerAddPersistence(){
+    void testPlayerAddPersistence() throws SQLException{
         logger.info("----------------< TEST #1: Player Add >----------------");
         
         CachedPlayer player = player();
@@ -138,13 +131,13 @@ public abstract class AbstractDatabaseStorageTests{
         assertTrue(add(player, insertQuery()));
         
         logger.info("1.2 Retrieving Player");
-        assertEquals(player, get());
+        assertEquals(player, getFirst());
         
-        logger.info("------------------------[ 1/3 ]------------------------");
+        logger.info("------------------------[ 1/4 ]------------------------");
     }
     
     @Test
-    void testPlayerDataUpdate(){
+    void testPlayerDataUpdate() throws SQLException{
         logger.info("------------< TEST #2: Player Update Data >------------");
         
         CachedPlayer player = player();
@@ -153,7 +146,7 @@ public abstract class AbstractDatabaseStorageTests{
         assertTrue(add(player, insertQuery()));
         
         logger.info("2.2 Testing Player Equality");
-        assertEquals(player, get());
+        assertEquals(player, getFirst());
         
         logger.info("2.3 Update Player with new Name and UUID");
         String name = "Test2";
@@ -163,15 +156,15 @@ public abstract class AbstractDatabaseStorageTests{
         assertTrue(add(newPlayer, insertQuery()));
         
         logger.info("2.4 Testing new Player Equality");
-        CachedPlayer cached = get();
+        CachedPlayer cached = getFirst();
         assertEquals(newPlayer, cached);
         assertNotEquals(player, cached);
         
-        logger.info("------------------------[ 2/3 ]------------------------");
+        logger.info("------------------------[ 2/4 ]------------------------");
     }
     
     @Test
-    void testPlayerRemove(){
+    void testPlayerRemove() throws SQLException{
         logger.info("--------------< TEST #3: Player Remove >---------------");
         
         CachedPlayer player = player();
@@ -180,14 +173,36 @@ public abstract class AbstractDatabaseStorageTests{
         assertTrue(add(player, insertQuery()));
         
         logger.info("3.2 Testing Player Equality");
-        assertEquals(player, get());
+        assertEquals(player, getFirst());
         
         logger.info("3.3 Remove Player");
         assertTrue(remove(player));
         
         logger.info("3.4 Test Database emptiness");
-        assertNull(get());
+        assertTrue(get().isEmpty());
         
-        logger.info("------------------------[ 3/3 ]------------------------");
+        logger.info("------------------------[ 3/4 ]------------------------");
+    }
+    
+    @Test
+    void testMultiplePlayerAddPersistence() throws SQLException{
+        logger.info("-----------< TEST #4: Player Add Multiple >------------");
+        
+        CachedPlayer player1 = player("192.0.2.0");
+        CachedPlayer player2 = player("192.0.2.1");
+        CachedPlayer player3 = player("192.0.2.2");
+        
+        logger.info("4.1 Adding Players");
+        assertTrue(add(player1, insertQuery()));
+        assertTrue(add(player2, insertQuery()));
+        assertTrue(add(player3, insertQuery()));
+        
+        logger.info("4.2 Testing Set equality");
+        assertEquals(
+            Set.of(player1, player2, player3),
+            new HashSet<>(get())
+        );
+        logger.info("------------------------[ 4/4 ]------------------------");
+        
     }
 }

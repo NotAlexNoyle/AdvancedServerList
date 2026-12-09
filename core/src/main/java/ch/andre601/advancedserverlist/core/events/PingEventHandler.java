@@ -151,7 +151,7 @@ public class PingEventHandler{
                 .map(line -> ComponentParser.text(line)
                     .modifyText(text -> StringReplacer.replace(text, player, finalServer))
                     .modifyText(text -> event.parsePAPIPlaceholders(text, player))
-                    .modifyText(text -> plugin.core().textCenterUtil().getCenteredText(text))
+                    .modifyText(text -> plugin.core().textCenterUtil().centerText(text))
                     .applyMMTags(event.plugin())
                     .toComponent()
                 )

@@ -34,9 +34,9 @@ import ch.andre601.advancedserverlist.core.profiles.ServerListProfile;
 import ch.andre601.advancedserverlist.core.profiles.profile.ProfileManager;
 import ch.andre601.advancedserverlist.core.profiles.replacer.StringReplacer;
 import ch.andre601.advancedserverlist.paper.PaperCore;
+import ch.andre601.advancedserverlist.paper.compat.ViaVersionUtil;
 import ch.andre601.advancedserverlist.paper.objects.impl.PaperPlayerImpl;
 import ch.andre601.advancedserverlist.paper.objects.impl.PaperServerImpl;
-import com.viaversion.viaversion.api.Via;
 import me.clip.placeholderapi.PlaceholderAPI;
 import me.clip.placeholderapi.expansion.PlaceholderExpansion;
 import org.bukkit.Bukkit;
@@ -46,6 +46,7 @@ import org.jspecify.annotations.NonNull;
 import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
+import java.util.UUID;
 import java.util.stream.Collectors;
 
 public class PAPIPlaceholders extends PlaceholderExpansion{
@@ -82,7 +83,7 @@ public class PAPIPlaceholders extends PlaceholderExpansion{
         String host = pl.getVirtualHost() == null ? null : pl.getVirtualHost().getHostString();
         CachedPlayer cached = plugin.core().playerHandler().player(pl.getUniqueId());
         
-        int protocol = resolveProtocol(pl);
+        int protocol = resolveProtocol(pl.getUniqueId());
         int online = Bukkit.getOnlinePlayers().size();
         int max = Bukkit.getMaxPlayers();
         
@@ -129,9 +130,9 @@ public class PAPIPlaceholders extends PlaceholderExpansion{
         };
     }
     
-    private int resolveProtocol(Player player){
+    private int resolveProtocol(UUID uuid){
         if(Bukkit.getPluginManager().isPluginEnabled("ViaVersion"))
-            return Via.getAPI().getPlayerVersion(player.getUniqueId());
+            return ViaVersionUtil.protocolVersion(uuid);
         
         // Since ViaVersion isn't installed is the player's protocol version the same as the server.
         //noinspection deprecation
@@ -155,7 +156,7 @@ public class PAPIPlaceholders extends PlaceholderExpansion{
                 .modifyText(text -> PlaceholderAPI.setPlaceholders(pl, text))
                 .modifyText(text -> {
                     if(isMotd)
-                        return plugin.core().textCenterUtil().getCenteredText(text);
+                        return plugin.core().textCenterUtil().centerText(text);
                     
                     return text;
                 })

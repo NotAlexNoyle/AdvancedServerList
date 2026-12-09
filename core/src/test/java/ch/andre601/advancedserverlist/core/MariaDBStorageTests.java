@@ -3,14 +3,13 @@ package ch.andre601.advancedserverlist.core;
 import ch.andre601.advancedserverlist.core.profiles.handlers.players.Queries;
 import com.zaxxer.hikari.HikariConfig;
 import com.zaxxer.hikari.HikariDataSource;
+import org.flywaydb.core.api.FlywayException;
 import org.mariadb.jdbc.MariaDbDataSource;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.mariadb.MariaDBContainer;
 
 import java.sql.SQLException;
-
-import static org.junit.jupiter.api.Assertions.*;
 
 @Testcontainers
 public class MariaDBStorageTests extends AbstractDatabaseStorageTests{
@@ -22,7 +21,7 @@ public class MariaDBStorageTests extends AbstractDatabaseStorageTests{
         .withPassword("test");
     
     @Override
-    protected void setupDatabase() throws SQLException{
+    protected void setupDatabase() throws SQLException, FlywayException{
         logger.info("Setting up MariaDB Database...");
         MariaDbDataSource source = new MariaDbDataSource();
         source.setUrl(database.getJdbcUrl());
@@ -34,7 +33,7 @@ public class MariaDBStorageTests extends AbstractDatabaseStorageTests{
         
         this.dataSource = new HikariDataSource(config);
         
-        assertTrue(setupFlyway(), "Flyway setup failed.");
+        setupFlyway();
         
         logger.info("MariaDB Database setup complete!");
     }

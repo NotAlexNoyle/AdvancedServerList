@@ -3,12 +3,13 @@ package ch.andre601.advancedserverlist.core;
 import ch.andre601.advancedserverlist.core.profiles.handlers.players.Queries;
 import com.zaxxer.hikari.HikariConfig;
 import com.zaxxer.hikari.HikariDataSource;
+import org.flywaydb.core.api.FlywayException;
 import org.postgresql.ds.PGSimpleDataSource;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.postgresql.PostgreSQLContainer;
 
-import static org.junit.jupiter.api.Assertions.*;
+import java.sql.SQLException;
 
 @Testcontainers
 public class PostgresDBStorageTests extends AbstractDatabaseStorageTests{
@@ -20,7 +21,7 @@ public class PostgresDBStorageTests extends AbstractDatabaseStorageTests{
         .withPassword("test");
     
     @Override
-    protected void setupDatabase(){
+    protected void setupDatabase() throws SQLException, FlywayException{
         logger.info("Setting up PostgreSQL Database...");
         PGSimpleDataSource source = new PGSimpleDataSource();
         source.setURL(database.getJdbcUrl());
@@ -32,7 +33,7 @@ public class PostgresDBStorageTests extends AbstractDatabaseStorageTests{
         
         this.dataSource = new HikariDataSource(config);
         
-        assertTrue(setupFlyway(), "Flyway setup failed.");
+        setupFlyway();
         
         logger.info("PostgreSQL Database setup complete!");
     }
