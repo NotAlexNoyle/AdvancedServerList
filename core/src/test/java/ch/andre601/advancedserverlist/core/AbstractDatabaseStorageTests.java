@@ -5,9 +5,7 @@ import ch.andre601.advancedserverlist.core.profiles.handlers.players.Queries;
 import com.zaxxer.hikari.HikariDataSource;
 import org.flywaydb.core.Flyway;
 import org.flywaydb.core.api.FlywayException;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -19,6 +17,7 @@ import java.util.*;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+@TestInstance(TestInstance.Lifecycle.PER_CLASS)
 public abstract class AbstractDatabaseStorageTests{
     
     protected final Logger logger = LoggerFactory.getLogger(getClass());
@@ -92,6 +91,15 @@ public abstract class AbstractDatabaseStorageTests{
         }
     }
     
+    protected void cleanup() throws SQLException{
+        logger.info("Cleanup Database...");
+        
+        try(Connection connection = dataSource.getConnection();
+            PreparedStatement statement = connection.prepareStatement("DELETE FROM player_cache")){
+            statement.executeUpdate();
+        }
+    }
+    
     protected CachedPlayer player(){
         return player("127.0.0.1", "Test", UUID.randomUUID());
     }
@@ -109,14 +117,19 @@ public abstract class AbstractDatabaseStorageTests{
         return get().stream().findFirst().orElse(null);
     }
     
-    @BeforeEach
+    @BeforeAll
     void prepare() throws SQLException{
         setupDatabase();
     }
     
-    @AfterEach
+    @BeforeEach
+    void cleanupDatabase() throws SQLException{
+        cleanup();
+    }
+    
+    @AfterAll
     void finish(){
-        logger.info("Cleaning up...");
+        logger.info("Finishing...");
         if(dataSource != null)
             dataSource.close();
     }
