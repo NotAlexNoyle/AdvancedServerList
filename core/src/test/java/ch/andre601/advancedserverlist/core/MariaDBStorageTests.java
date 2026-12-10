@@ -15,7 +15,7 @@ import java.sql.SQLException;
 public class MariaDBStorageTests extends AbstractDatabaseStorageTests{
     
     @Container
-    static MariaDBContainer database = new MariaDBContainer("mariadb:11.4")
+    static MariaDBContainer database = new MariaDBContainer("mariadb:lts")
         .withDatabaseName("playercache")
         .withUsername("test")
         .withPassword("test");

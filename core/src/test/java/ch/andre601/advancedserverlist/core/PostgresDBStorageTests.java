@@ -15,7 +15,7 @@ import java.sql.SQLException;
 public class PostgresDBStorageTests extends AbstractDatabaseStorageTests{
     
     @Container
-    static final PostgreSQLContainer database = new PostgreSQLContainer("postgres:17")
+    static final PostgreSQLContainer database = new PostgreSQLContainer("postgres:latest")
         .withDatabaseName("playercache")
         .withUsername("test")
         .withPassword("test");
