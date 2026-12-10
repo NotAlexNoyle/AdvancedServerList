@@ -63,7 +63,7 @@
         <dependency.mariadb>4.0.0</dependency.mariadb>
         <dependency.postgres>42.7.15</dependency.postgres>
         <!-- Flyway + drivers -->
-        <dependency.flyway>13.13.0</dependency.flyway>
+        <dependency.flyway>13.14.0</dependency.flyway>
     </properties>
     
     <profiles>
