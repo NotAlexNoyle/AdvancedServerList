@@ -283,16 +283,6 @@
             <resource>
                 <filtering>true</filtering>
                 <directory>${project.basedir}/src/main/resources</directory>
-                <excludes>
-                    <exclude>char-widths.json.gz</exclude>
-                </excludes>
-            </resource>
-            <resource>
-                <filtering>false</filtering>
-                <directory>${project.basedir}/src/main/resources</directory>
-                <includes>
-                    <include>char-widths.json.gz</include>
-                </includes>
             </resource>
         </resources>
         <plugins>
