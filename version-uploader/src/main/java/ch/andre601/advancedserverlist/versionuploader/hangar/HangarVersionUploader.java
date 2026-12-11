@@ -118,7 +118,7 @@ public class HangarVersionUploader{
                 Platform.VELOCITY, velocityDependencies
             ),
             Map.of(
-                Platform.PAPER, List.of("1.20.6", "1.21.x", "26.1.x", "26.2", "26.3"),
+                Platform.PAPER, List.of("1.20.6", "1.21.x", "26.1.x", "26.2", "26.3", "26.4"),
                 Platform.VELOCITY, List.of("3.2", "3.3", "3.4")
             ),
             changelog.replace("\r\n", "\n"),
