@@ -25,9 +25,7 @@
 
 package ch.andre601.advancedserverlist.versionuploader.hangar;
 
-import ch.andre601.advancedserverlist.versionuploader.PlatformInfo;
 import ch.andre601.advancedserverlist.versionuploader.ReleaseHolder;
-import ch.andre601.advancedserverlist.versionuploader.VersionUploader;
 import ch.andre601.advancedserverlist.versionuploader.data.CodebergRelease;
 import ch.andre601.advancedserverlist.versionuploader.hangar.version.Dependency;
 import ch.andre601.advancedserverlist.versionuploader.hangar.version.MultipartObject;
@@ -39,7 +37,6 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonSyntaxException;
 import org.apache.hc.client5.http.classic.HttpClient;
 import org.apache.hc.client5.http.classic.methods.HttpPost;
-import org.apache.hc.client5.http.entity.mime.FileBody;
 import org.apache.hc.client5.http.entity.mime.MultipartEntityBuilder;
 import org.apache.hc.client5.http.entity.mime.StringBody;
 import org.apache.hc.client5.http.impl.classic.HttpClients;
@@ -50,10 +47,8 @@ import org.apache.hc.core5.http.io.entity.EntityUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.io.File;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
-import java.nio.file.Path;
 import java.util.Collections;
 import java.util.Date;
 import java.util.List;
@@ -83,20 +78,9 @@ public class HangarVersionUploader{
         }
         
         final String releaseVersion = release.tagName().startsWith("v") ? release.tagName().substring(1) : release.tagName();
-        final String pluginVersion = VersionUploader.retrieveVersion();
-        
-        if(pluginVersion == null || pluginVersion.isEmpty()){
-            LOGGER.warn("Retrieved null/empty plugin version.");
-            return CompletableFuture.completedFuture(false);
-        }
         
         final String changelog = release.body();
         boolean preRelease = release.prerelease();
-        
-        final List<Path> filePaths = List.of(
-            new File(PlatformInfo.PAPER.getFilePaths().get(0).replace("{{version}}", pluginVersion)).toPath(),
-            new File(PlatformInfo.VELOCITY.getFilePaths().get(0).replace("{{version}}", pluginVersion)).toPath()
-        );
         
         final List<Dependency> paperDependencies = List.of(
             Dependency.fromNamespace("ViaVersion", false),
@@ -111,8 +95,20 @@ public class HangarVersionUploader{
         );
         
         final List<MultipartObject> fileInfo = List.of(
-            new MultipartObject(Collections.singletonList(Platform.PAPER), null),
-            new MultipartObject(Collections.singletonList(Platform.VELOCITY), null)
+            new MultipartObject(Collections.singletonList(
+                Platform.PAPER),
+                String.format(
+                    "https://codeberg.org/Andre601/AdvancedServerList/releases/tag/%s",
+                    release.tagName()
+                )
+            ),
+            new MultipartObject(Collections.singletonList(
+                Platform.VELOCITY),
+                String.format(
+                    "https://codeberg.org/Andre601/AdvancedServerList/releases/tag/%s",
+                    release.tagName()
+                )
+            )
         );
         
         final Version versionUpload = new Version(
@@ -141,21 +137,17 @@ public class HangarVersionUploader{
         
         try{
             HttpClient client = HttpClients.createDefault();
-            return uploadVersion(client, versionUpload, filePaths, releaseInfo);
+            return uploadVersion(client, versionUpload, releaseInfo);
         }catch(ParseException | IOException ex){
             LOGGER.warn("Encountered an exception while uploading to Hangar!", ex);
             return CompletableFuture.completedFuture(ex);
         }
     }
     
-    private CompletableFuture<?> uploadVersion(HttpClient client, Version versionUpload, List<Path> filePaths, ReleaseHolder releaseInfo) throws IOException, ParseException{
+    private CompletableFuture<?> uploadVersion(HttpClient client, Version versionUpload, ReleaseHolder releaseInfo) throws IOException, ParseException{
         return CompletableFuture.supplyAsync(() -> {
             MultipartEntityBuilder builder = MultipartEntityBuilder.create();
             builder.addPart("versionUpload", new StringBody(GSON.toJson(versionUpload), ContentType.APPLICATION_JSON));
-            
-            for(Path path : filePaths){
-                builder.addPart("files", new FileBody(path.toFile(), ContentType.DEFAULT_BINARY));
-            }
             
             HttpPost post = new HttpPost(API_URL + "projects/AdvancedServerList/upload");
             post.setEntity(builder.build());
@@ -193,7 +185,7 @@ public class HangarVersionUploader{
                     }
                 });
             }catch(IOException ex){
-                LOGGER.warn("Encountered IOException while perfoming upload.", ex);
+                LOGGER.warn("Encountered IOException while performing upload.", ex);
                 return false;
             }
         });

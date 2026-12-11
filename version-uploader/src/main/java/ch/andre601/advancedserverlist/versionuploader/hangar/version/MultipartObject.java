@@ -25,6 +25,8 @@
 
 package ch.andre601.advancedserverlist.versionuploader.hangar.version;
 
+import com.google.gson.annotations.SerializedName;
+
 import java.util.List;
 
-public record MultipartObject(List<Platform> platforms, String url){}
+public record MultipartObject(List<Platform> platforms, @SerializedName("externalUrl") String url){}
