@@ -18,6 +18,7 @@ import java.util.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
+@TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 public abstract class AbstractDatabaseStorageTests{
     
     protected final Logger logger = LoggerFactory.getLogger(getClass());
@@ -135,6 +136,7 @@ public abstract class AbstractDatabaseStorageTests{
     }
     
     @Test
+    @Order(1)
     void testPlayerAddPersistence() throws SQLException{
         logger.info("----------------< TEST #1: Player Add >----------------");
         
@@ -150,6 +152,7 @@ public abstract class AbstractDatabaseStorageTests{
     }
     
     @Test
+    @Order(2)
     void testPlayerDataUpdate() throws SQLException{
         logger.info("------------< TEST #2: Player Update Data >------------");
         
@@ -177,6 +180,7 @@ public abstract class AbstractDatabaseStorageTests{
     }
     
     @Test
+    @Order(3)
     void testPlayerRemove() throws SQLException{
         logger.info("--------------< TEST #3: Player Remove >---------------");
         
@@ -198,6 +202,7 @@ public abstract class AbstractDatabaseStorageTests{
     }
     
     @Test
+    @Order(4)
     void testMultiplePlayerAddPersistence() throws SQLException{
         logger.info("-----------< TEST #4: Player Add Multiple >------------");
         
