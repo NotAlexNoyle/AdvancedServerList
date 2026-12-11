@@ -1,6 +1,7 @@
 package ch.andre601.advancedserverlist.core.parsing;
 
 import ch.andre601.advancedserverlist.core.AdvancedServerList;
+import ch.andre601.advancedserverlist.core.interfaces.PluginLogger;
 import com.google.gson.Gson;
 import com.google.gson.JsonParseException;
 import net.kyori.adventure.text.flattener.ComponentFlattener;
@@ -37,9 +38,11 @@ public class TextCenterUtil{
     private volatile Map<String, FontInfo> charWidths = new HashMap<>();
     
     private final Path fontsDirectory;
+    private final PluginLogger logger;
     
     public TextCenterUtil(AdvancedServerList<?> core){
         this.fontsDirectory = core.plugin().folderPath().resolve("fonts");
+        this.logger = core.plugin().pluginLogger();
         
         ExecutorService executor = Executors.newSingleThreadExecutor(r -> {
             Thread t = new Thread(r, "AdvancedServerList-Fontloader");
@@ -54,9 +57,9 @@ public class TextCenterUtil{
             executor.shutdown();
             
             if(exception != null){
-                core.plugin().pluginLogger().warn("Failed to initialize Fonts loading! Cause: %s", exception.getMessage());
+                logger.warn("Failed to initialize Fonts loading! Cause: %s", exception.getMessage());
                 if(core.fileHandler().getBoolean("debug"))
-                    core.plugin().pluginLogger().warn("Stacktrace:", exception);
+                    logger.warn("Stacktrace:", exception);
             }
         });
     }
@@ -111,9 +114,12 @@ public class TextCenterUtil{
     }
     
     private void downloadFonts(AdvancedServerList<?> core){
+        logger.info("[-] Downloading Font Width files...");
         Path marker = fontsDirectory.resolve(".fonts-downloaded");
-        if(Files.exists(marker))
+        if(Files.exists(marker)){
+            logger.info("[-] Font Width files already downloaded. Skipping...");
             return;
+        }
         
         try{
             Files.createDirectories(fontsDirectory);
@@ -130,7 +136,7 @@ public class TextCenterUtil{
                 if(response.statusCode() != 200){
                     response.body().close();
                     
-                    core.plugin().pluginLogger().warn(
+                    logger.failure(
                         "Received HTTP Status Code %d when downloading font widths.",
                         response.statusCode()
                     );
@@ -164,6 +170,11 @@ public class TextCenterUtil{
                         if(relativePath.isBlank())
                             continue;
                         
+                        if(relativePath.toLowerCase(Locale.ROOT).startsWith("minecraft_")){
+                            // Remove minecraft_ file prefix for vanilla fonts.
+                            relativePath = relativePath.substring("minecraft_".length());
+                        }
+                        
                         Path relative = Path.of(relativePath);
                         if(relative.isAbsolute() || relative.startsWith(".."))
                             continue;
@@ -187,7 +198,7 @@ public class TextCenterUtil{
                             Files.copy(zip, tempFile, StandardCopyOption.REPLACE_EXISTING);
                             
                             Files.move(tempFile, output);
-                            core.plugin().pluginLogger().info(
+                            logger.success(
                                 "Created file %s.",
                                 output.toFile().getName()
                             );
@@ -198,23 +209,26 @@ public class TextCenterUtil{
                 }
                 
                 Files.createFile(marker);
-                core.plugin().pluginLogger().info("Successfully downloaded Minecraft Fonts");
+                logger.success("Successfully downloaded Minecraft Fonts");
             }
         }catch(IOException | InterruptedException ex){
             if(ex instanceof InterruptedException)
                 Thread.currentThread().interrupt();
             
-            core.plugin().pluginLogger().warn("Encountered Exception while downloading Fonts. %s", ex.getMessage());
+            logger.failure("Encountered Exception while downloading Fonts. %s", ex.getMessage());
             
             if(core.fileHandler().getBoolean("debug"))
-                core.plugin().pluginLogger().warn("Stacktrace:", ex);
+                logger.warn("Stacktrace:", ex);
         }
     }
     
     private Map<String, FontInfo> loadFontWidths(AdvancedServerList<?> core){
+        logger.info("[-] Loading Font Widths Files...");
         Map<String, FontInfo> fonts = new HashMap<>();
-        if(!Files.isDirectory(fontsDirectory))
+        if(!Files.isDirectory(fontsDirectory)){
+            logger.info("[-] No fonts directory present. Skipping...");
             return fonts;
+        }
         
         Gson gson = new Gson();
         
@@ -237,20 +251,20 @@ public class TextCenterUtil{
                         if(font != null && font.missing_char() != null)
                             fonts.put(fontKey.toLowerCase(Locale.ROOT), font);
                     }catch(IOException | JsonParseException ex){
-                        core.plugin().pluginLogger().warn("Encountered Exception while loading font widths. %s", ex.getMessage());
+                        logger.failure("Encountered Exception while loading font widths. %s", ex.getMessage());
                         
                         if(core.fileHandler().getBoolean("debug"))
-                            core.plugin().pluginLogger().warn("Stacktrace:", ex);
+                            logger.warn("Stacktrace:", ex);
                     }
                 });
         }catch(IOException ex){
-            core.plugin().pluginLogger().warn("Encountered IOException while loading fonts. %s", ex.getMessage());
+            logger.failure("Encountered IOException while loading fonts. %s", ex.getMessage());
             
             if(core.fileHandler().getBoolean("debug"))
-                core.plugin().pluginLogger().warn("Stacktrace:", ex);
+                logger.warn("Stacktrace:", ex);
         }
         
-        core.plugin().pluginLogger().info("Loaded %d Font Width files.", fonts.size());
+        logger.success("Loaded %d Font Width files.", fonts.size());
         
         return fonts;
     }
