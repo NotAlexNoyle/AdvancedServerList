@@ -34,7 +34,7 @@ public enum PlatformInfo{
         List.of(
             "paper/target/AdvancedServerList-Paper-{{version}}.jar",
             "addons/banplugins/target/AdvancedServerList-BanPlugins-Addon-{{version}}.jar",
-            "addons/luckperms/target/AdvancedServerList-Luckperms-Addon-{{version}}.jar"
+            "addons/luckperms/target/AdvancedServerList-LuckPerms-Addon-{{version}}.jar"
         ),
         List.of("Paper", "Folia")
     ),
@@ -43,7 +43,7 @@ public enum PlatformInfo{
         List.of(
             "velocity/target/AdvancedServerList-Velocity-{{version}}.jar",
             "addons/banplugins/target/AdvancedServerList-BanPlugins-Addon-{{version}}.jar",
-            "addons/luckperms/target/AdvancedServerList-Luckperms-Addon-{{version}}.jar"
+            "addons/luckperms/target/AdvancedServerList-LuckPerms-Addon-{{version}}.jar"
         ),
         List.of("Velocity")
     );
