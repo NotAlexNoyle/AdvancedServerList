@@ -1,0 +1,46 @@
+name: Feature Request
+description: Suggest a new feature for the plugin
+
+body:
+  - type: markdown
+    attributes:
+      value: |-
+        # Suggest a Feature
+
+        This template is for suggesting new features for the plugin.  
+        If you would like to report a bug, use the [Bug Report template](https://codeberg.org/Andre601/AdvancedServerList/issues/new?template=.forgejo%2fISSUE_TEMPLATE%2fbug_report.yml) instead.
+
+        ## Before suggesting a feature
+
+        Make sure that you...
+
+        - ...use a supported Server or Proxy version (Unless the request is for supporting a new Platform).
+        - ...use the latest release of AdvancedServerList ([Download from Modrinth](https://modrinth.com/plugin/advancedserverlist)).
+        - ...checked the issue tracker for current or previous suggestions like yours.
+
+        ## Fill out everything!
+
+        Make sure to fill out every required field in this template, and to follow the instructions given for each section.
+  - type: dropdown
+    attributes:
+      label: Platforms
+      description: |-
+        What platforms should this feature be usable on?
+
+        Multiple selections possible.
+      multiple: true
+      options:
+        - Server (Paper, Purpur, etc.)
+        - Proxy (Velocity)
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Feature
+      description: |-
+        Give a detailed description of what exactly should be added and/or changed in AdvancedServerList.
+        You can provide screenshots to further explain the idea.
+        When sharing code snippets, make sure to use a site such as https://paste.helpch.at to do so.
+      placeholder: AdvancedServerList should get ... because ...
+    validations:
+      required: true

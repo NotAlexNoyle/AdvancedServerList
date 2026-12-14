@@ -1,0 +1,99 @@
+name: Bug Report
+description: Report an issue with the plugin
+
+body:
+  - type: markdown
+    attributes:
+      value: |-
+        # Reporting an issue
+
+        This template is for reporting an issue with AdvancedServerlist.  
+        If you would like to suggest a feature, use the [Feature Request template](https://codeberg.org/Andre601/AdvancedServerList/issues/new?template=.forgejo%2fISSUE_TEMPLATE%2ffeature_request.yml) instead.
+
+        ## Before you report an issue
+
+        Please make sure that you...
+
+        - ...run a supported Server or Proxy version.
+        - ...run a supported Plugin version.
+        - ...checked that this bug happens with only AdvancedServerList installed (Unless the issue is a plugin compat issue).
+
+        To see what versions and types of servers/proxies are supported, check the [SECURITY.md](https://codeberg.org/Andre601/AdvancedServerList/src/branch/master/SECURITY.md) file.
+
+        ## Fill out everything!
+
+        Make sure to fill out every required field in this issue template, and to follow the instructions given for each section.  
+        We ask for this information for a reason, so either blanking them, or filling them with dummy info will result in your issue being closed.
+  - type: dropdown
+    attributes:
+      label: Platform
+      description: On what platform do you use the plugin?
+      options:
+        - Server (Paper, Purpur, etc.)
+        - Proxy (Velocity)
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Platform type and Version
+      description: |-
+        Provide the Name and Version of the Server or Proxy you're using.  
+        The following commands can be used to retrieve this information:
+
+        - Paper, Purpur and other forks: `/version`
+        - Velocity and possible forks: `/velocity info`
+
+        Do **not** put "latest" into this field!
+      placeholder: Output of /version or /velocity info
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Plugin version
+      description: |-
+        Provide the Version of the Plugin.  
+        You can retrieve this info through the following commands:
+        
+        - Paper, Purpur and other forks: `/version AdvancedServerList`
+        - Velocity and possible forks: `/velocity plugins` (Look for `advancedserverlist` entry)
+
+        Do **not** put "latest" into this field!
+      placeholder: Output of /version AdvancedServerList or /velocity plugins
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Logs
+      description: |-
+        Upload your latest server/proxy logs to [mclo.gs](https://mclo.gs) and provide the generated URL in this field.  
+        Logs can be found in the `logs` folder of your Server or Proxy.
+      placeholder: 'https://mclo.gs/...'
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: What happened?
+      description: |-
+        Describe the issue you encounter. Be as precise as possible.  
+        Add screenshots if it helps to explain your issue, or share errors via [paste.helpch.at](https://paste.helpch.at).
+      placeholder: When I do ... does ... happen.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Steps to reproduce
+      description: Provide a detailed step-by-step explanation on how to reproduce this issue.
+      placeholder: |-
+        1. Do this
+        2. ...
+        3. Prof-... Bug!
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Server List Profiles
+      description: |-
+        **Optional**
+        Provide any Server List Profiles you use, if you believe those to be the cause of the issue.
+        Text added to this field will be formatted as YAML code.
+      render: yaml
