@@ -40,8 +40,7 @@ import ch.andre601.advancedserverlist.velocity.logging.VelocityLogger;
 import ch.andre601.advancedserverlist.velocity.objects.placeholders.VelocityPlayerPlaceholders;
 import ch.andre601.advancedserverlist.velocity.objects.placeholders.VelocityProxyPlaceholders;
 import ch.andre601.advancedserverlist.velocity.objects.placeholders.VelocityServerPlaceholders;
-import ch.andre601.advancedserverlist.velocity.vanish.PremiumVanishUtil;
-import ch.andre601.advancedserverlist.velocity.vanish.SayanVanishUtil;
+import ch.andre601.universalvanishapi.velocity.VelocityUniversalVanishAPI;
 import com.alessiodp.libby.Library;
 import com.alessiodp.libby.VelocityLibraryManager;
 import com.google.inject.Inject;
@@ -80,6 +79,7 @@ public class VelocityCore implements PluginCore<Favicon>{
     private final ProxyServer proxy;
     private final Path path;
     private final Metrics.Factory metrics;
+    private final VelocityUniversalVanishAPI vanishAPI;
     private final VelocityCommandManagerInterface commandHandler;
     
     private AdvancedServerList<Favicon> core;
@@ -90,7 +90,8 @@ public class VelocityCore implements PluginCore<Favicon>{
     private ScheduledTask scheduledTask = null;
     
     @Inject
-    public VelocityCore(PluginContainer pluginContainer, ProxyServer proxy, @DataDirectory Path path, Metrics.Factory metrics){
+    public VelocityCore(PluginContainer pluginContainer, ProxyServer proxy, @DataDirectory Path path,
+                        Metrics.Factory metrics, VelocityUniversalVanishAPI vanishAPI){
         ComponentLogger logger = ComponentLogger.logger("AdvancedServerList");
         this.pluginLogger = new VelocityLogger(this, logger);
         this.logger = logger;
@@ -98,6 +99,7 @@ public class VelocityCore implements PluginCore<Favicon>{
         this.proxy = proxy;
         this.path = path;
         this.metrics = metrics;
+        this.vanishAPI = vanishAPI;
         this.commandHandler = new VelocityCommandManagerInterface(pluginContainer, proxy);
     }
     
@@ -105,6 +107,9 @@ public class VelocityCore implements PluginCore<Favicon>{
     public void onProxyInitialize(ProxyInitializeEvent event){
         this.core = AdvancedServerList.init(this,
             VelocityPlayerPlaceholders.init(), VelocityServerPlaceholders.init(this), VelocityProxyPlaceholders.init(this));
+        
+        if(vanishAPI != null)
+            vanishAPI.loadProviders();
     }
     
     @Subscribe
@@ -155,6 +160,7 @@ public class VelocityCore implements PluginCore<Favicon>{
             .artifactId(artifactId)
             .version(version)
             .resolveTransitiveDependencies(true)
+            .isolatedLoad(true)
             .build();
         
         libraryManager.loadLibrary(lib);
@@ -243,13 +249,7 @@ public class VelocityCore implements PluginCore<Favicon>{
         
         List<Player> players = new ArrayList<>(server == null ? proxy().getAllPlayers() : server.getPlayersConnected());
         
-        // Exclude players when PremiumVanish is enabled and player is hidden.
-        if(proxy().getPluginManager().isLoaded("premiumvanish")){
-            players.removeIf(PremiumVanishUtil::isVanished);
-        }else // Do the same if SayanVanish is enabled.
-        if(proxy().getPluginManager().isLoaded("sayanvanish")){
-            players.removeIf(SayanVanishUtil::isVanished);
-        }
+        players.removeIf(player -> vanishAPI != null && vanishAPI.isVanished(player));
         
         return players.size();
     }

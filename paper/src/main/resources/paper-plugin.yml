@@ -26,3 +26,16 @@ dependencies:
     MiniPlaceholders:
       load: BEFORE
       required: false
+    # Vanish plugins.
+    Essentials:
+      load: BEFORE
+      required: false
+    SuperVanish:
+      load: BEFORE
+      required: false
+    SayanVanish:
+      load: BEFORE
+      required: false
+    PremiumVanish:
+      load: BEFORE
+      required: false

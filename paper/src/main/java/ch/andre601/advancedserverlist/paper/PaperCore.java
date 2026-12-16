@@ -43,6 +43,7 @@ import ch.andre601.advancedserverlist.paper.objects.WorldCache;
 import ch.andre601.advancedserverlist.paper.objects.placeholders.PAPIPlaceholders;
 import ch.andre601.advancedserverlist.paper.objects.placeholders.PaperPlayerPlaceholders;
 import ch.andre601.advancedserverlist.paper.objects.placeholders.PaperServerPlaceholders;
+import ch.andre601.universalvanishapi.paper.PaperUniversalVanishAPI;
 import com.alessiodp.libby.Library;
 import com.alessiodp.libby.PaperLibraryManager;
 import io.papermc.paper.ServerBuildInfo;
@@ -52,7 +53,6 @@ import org.bukkit.Bukkit;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.bukkit.event.HandlerList;
-import org.bukkit.metadata.MetadataValue;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.util.CachedServerIcon;
 import org.incendo.cloud.CommandManager;
@@ -77,6 +77,8 @@ public class PaperCore extends JavaPlugin implements PluginCore<CachedServerIcon
     
     private PaperLibraryManager libraryManager = null;
     
+    private PaperUniversalVanishAPI vanishAPI;
+    
     @Override
     public void onEnable(){
     	try{
@@ -89,6 +91,7 @@ public class PaperCore extends JavaPlugin implements PluginCore<CachedServerIcon
         
         this.commandHandler = new PaperCommandManagerInterface(this);
         this.core = AdvancedServerList.init(this, new PaperPlayerPlaceholders(), new PaperServerPlaceholders(this));
+        this.vanishAPI = PaperUniversalVanishAPI.get();
         
         if(getServer().getPluginManager().isPluginEnabled("PlaceholderAPI"))
             papiPlaceholders = new PAPIPlaceholders(this);
@@ -160,6 +163,7 @@ public class PaperCore extends JavaPlugin implements PluginCore<CachedServerIcon
             .artifactId(artifactId)
             .version(version)
             .resolveTransitiveDependencies(true)
+            .isolatedLoad(true)
             .build();
         
         libraryManager.loadLibrary(lib);
@@ -258,18 +262,7 @@ public class PaperCore extends JavaPlugin implements PluginCore<CachedServerIcon
     public int playersOnline(World world){
         List<? extends Player> players = new ArrayList<>(world == null ? getServer().getOnlinePlayers() : world.getPlayers());
         
-        players.removeIf(player -> {
-            // MetadataValue is deprecated, but we cannot use alternatives like `canSee`, as it
-            // requires a Player (Not even OfflinePlayer), which we simply cannot obtain.
-            // And supporting X Vanish plugin API's just isn't doable here...
-            //noinspection deprecation
-            for(MetadataValue metadata : player.getMetadata("vanished")){
-                if(metadata.asBoolean())
-                    return true;
-            }
-            
-            return false;
-        });
+        players.removeIf(player -> vanishAPI != null && vanishAPI.isVanished(player));
         
         return players.size();
     }

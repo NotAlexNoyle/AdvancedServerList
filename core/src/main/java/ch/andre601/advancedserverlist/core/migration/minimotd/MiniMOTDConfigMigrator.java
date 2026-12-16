@@ -50,7 +50,7 @@ public class MiniMOTDConfigMigrator{
     
     public static boolean migrate(AdvancedServerList<?> core, CmdSender sender){
         sender.sendMsg("Loading Configurate-Hocon library. This may take a while...");
-        core.plugin().downloadLibrary("org.spongepowered", "configurate-hocon", "4.1.2");
+        core.plugin().downloadLibrary("org{}spongepowered", "configurate-hocon", "4.1.2");
         sender.sendMsg("<green>Library loaded!");
         
         PluginLogger logger = core.plugin().pluginLogger();

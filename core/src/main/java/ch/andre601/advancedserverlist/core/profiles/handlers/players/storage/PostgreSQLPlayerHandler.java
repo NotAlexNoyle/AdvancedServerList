@@ -20,8 +20,8 @@ public class PostgreSQLPlayerHandler extends DatabasePlayerHandler{
     public void dependencies(){
         super.dependencies();
         
-        dependencies.add(new Dependency("org.postgresql", "postgresql", core().versions().get("postgres")));
-        dependencies.add(new Dependency("org.flywaydb", "flyway-database-postgresql", core().versions().get("flyway")));
+        dependencies.add(new Dependency("org{}postgresql", "postgresql", core().versions().get("postgres")));
+        dependencies.add(new Dependency("org{}flywaydb", "flyway-database-postgresql", core().versions().get("flyway")));
     }
     
     @Override

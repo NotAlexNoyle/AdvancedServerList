@@ -44,11 +44,6 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         
         <plugin.config.version>11</plugin.config.version>
-
-        <!-- Used for the Codeberg Woodpecker-CI instance, so that we can  -->
-        <!-- skip tests there with -DskipTests=true, as it could otherwise -->
-        <!-- cause too much load on their backend for a release.           -->
-        <skipTests>false</skipTests>
     </properties>
 
     <dependencyManagement>
@@ -219,32 +214,32 @@
             <groupId>org.mariadb.jdbc</groupId>
             <artifactId>mariadb-java-client</artifactId>
             <version>${dependency.mariadb}</version>
-            <scope>runtime</scope>
+            <scope>provided</scope>
         </dependency>
         <dependency>
             <groupId>org.postgresql</groupId>
             <artifactId>postgresql</artifactId>
             <version>${dependency.postgres}</version>
-            <scope>runtime</scope>
+            <scope>provided</scope>
         </dependency>
         <!-- Flyway + drivers -->
         <dependency>
             <groupId>org.flywaydb</groupId>
-            <artifactId>flyway-core</artifactId>
+            <artifactId>flyway-mysql</artifactId>
             <version>${dependency.flyway}</version>
             <scope>provided</scope>
         </dependency>
         <dependency>
             <groupId>org.flywaydb</groupId>
-            <artifactId>flyway-mysql</artifactId>
-            <version>${dependency.flyway}</version>
-            <scope>runtime</scope>
-        </dependency>
-        <dependency>
-            <groupId>org.flywaydb</groupId>
             <artifactId>flyway-database-postgresql</artifactId>
             <version>${dependency.flyway}</version>
-            <scope>runtime</scope>
+            <scope>provided</scope>
+            <exclusions>
+                <exclusion>
+                    <groupId>org.flywaydb</groupId>
+                    <artifactId>flyway-database-cockroachdb</artifactId>
+                </exclusion>
+            </exclusions>
         </dependency>
         
         <!-- Test dependencies -->

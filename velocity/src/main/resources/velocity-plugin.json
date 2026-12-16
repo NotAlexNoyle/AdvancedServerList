@@ -22,6 +22,14 @@
     {
       "id": "miniplaceholders",
       "optional": true
+    },
+    {
+      "id": "premiumvanish",
+      "optional": true
+    },
+    {
+      "id": "sayanvanish",
+      "optional": true
     }
   ],
   "main": "ch.andre601.advancedserverlist.velocity.VelocityCore"

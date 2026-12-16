@@ -61,6 +61,10 @@
             <id>sonatype</id>
             <url>https://s01.oss.sonatype.org/content/repositories/snapshots/</url>
         </repository>
+        <repository>
+            <id>jitpack</id>
+            <url>https://jitpack.io/</url>
+        </repository>
     </repositories>
 
     <dependencies>
@@ -121,6 +125,12 @@
             <version>${dependency.cloud-paper}</version>
             <scope>compile</scope>
         </dependency>
+        <dependency>
+            <groupId>ch.andre601.universalvanishapi</groupId>
+            <artifactId>paper</artifactId>
+            <version>1.0.1</version>
+            <scope>compile</scope>
+        </dependency>
     </dependencies>
 
     <build>
@@ -164,6 +174,10 @@
                                 <relocation>
                                     <pattern>org.incendo.cloud</pattern>
                                     <shadedPattern>ch.andre601.advancedserverlist.paper.depends.cloud</shadedPattern>
+                                </relocation>
+                                <relocation>
+                                    <pattern>ch.andre601.universalvanishapi</pattern>
+                                    <shadedPattern>ch.andre601.advancedserverlist.paper.depends.universalvanishapi</shadedPattern>
                                 </relocation>
                             </relocations>
                             <filters>

@@ -99,18 +99,6 @@
         
         <!-- Plugins -->
         <dependency>
-            <groupId>com.github.LeonMangler</groupId>
-            <artifactId>PremiumVanishAPI</artifactId>
-            <version>2.9.18-2</version>
-            <scope>provided</scope>
-        </dependency>
-        <dependency>
-            <groupId>org.sayandev</groupId>
-            <artifactId>sayanvanish-api</artifactId>
-            <version>1.7.3</version>
-            <scope>provided</scope>
-        </dependency>
-        <dependency>
             <groupId>org.sayandev</groupId>
             <artifactId>sayanvanish-proxy-velocity</artifactId>
             <version>1.7.3</version>
@@ -128,6 +116,12 @@
             <groupId>org.incendo</groupId>
             <artifactId>cloud-velocity</artifactId>
             <version>${dependency.cloud-velocity}</version>
+            <scope>compile</scope>
+        </dependency>
+        <dependency>
+            <groupId>ch.andre601.universalvanishapi</groupId>
+            <artifactId>velocity</artifactId>
+            <version>1.0.1</version>
             <scope>compile</scope>
         </dependency>
     </dependencies>
@@ -173,6 +167,10 @@
                                 <relocation>
                                     <pattern>org.incendo.cloud</pattern>
                                     <shadedPattern>ch.andre601.advancedserverlist.velocity.depends.cloud</shadedPattern>
+                                </relocation>
+                                <relocation>
+                                    <pattern>ch.andre601.universalvanishapi</pattern>
+                                    <shadedPattern>ch.andre601.advancedserverlist.velocity.depends.universalvanishapi</shadedPattern>
                                 </relocation>
                             </relocations>
                             <filters>

@@ -126,8 +126,8 @@ public abstract class DatabasePlayerHandler extends PlayerHandler{
     }
     
     public void dependencies(){
-        dependencies.add(new Dependency("com.zaxxer", "HikariCP", core().versions().get("hikaricp")));
-        dependencies.add(new Dependency("org.flywaydb", "flyway-core", core().versions().get("flyway")));
+        dependencies.add(new Dependency("com{}zaxxer", "HikariCP", core().versions().get("hikaricp")));
+        dependencies.add(new Dependency("org{}flywaydb", "flyway-core", core().versions().get("flyway")));
     }
     
     public void downloadDependencies(){

@@ -37,13 +37,17 @@ public class TextCenterUtil{
     private final double maxWidth = 270.0; // Max width of the MOTD
     private volatile Map<String, FontInfo> charWidths = new HashMap<>();
     
+    private final AdvancedServerList<?> core;
     private final Path fontsDirectory;
     private final PluginLogger logger;
     
     public TextCenterUtil(AdvancedServerList<?> core){
+        this.core = core;
         this.fontsDirectory = core.plugin().folderPath().resolve("fonts");
         this.logger = core.plugin().pluginLogger();
-        
+    }
+    
+    public void load(){
         ExecutorService executor = Executors.newSingleThreadExecutor(r -> {
             Thread t = new Thread(r, "AdvancedServerList-Fontloader");
             t.setDaemon(true);
@@ -51,8 +55,8 @@ public class TextCenterUtil{
         });
         
         CompletableFuture.runAsync(() -> {
-            downloadFonts(core);
-            charWidths = loadFontWidths(core);
+            downloadFonts();
+            charWidths = loadFontWidths();
         }, executor).whenComplete((result, exception) -> {
             executor.shutdown();
             
@@ -113,7 +117,7 @@ public class TextCenterUtil{
         return " ".repeat(Math.floorDiv(padding, 4));
     }
     
-    private void downloadFonts(AdvancedServerList<?> core){
+    private void downloadFonts(){
         logger.info("[-] Downloading Font Width files...");
         Path marker = fontsDirectory.resolve(".fonts-downloaded");
         if(Files.exists(marker)){
@@ -222,7 +226,7 @@ public class TextCenterUtil{
         }
     }
     
-    private Map<String, FontInfo> loadFontWidths(AdvancedServerList<?> core){
+    private Map<String, FontInfo> loadFontWidths(){
         logger.info("[-] Loading Font Widths Files...");
         Map<String, FontInfo> fonts = new HashMap<>();
         if(!Files.isDirectory(fontsDirectory)){

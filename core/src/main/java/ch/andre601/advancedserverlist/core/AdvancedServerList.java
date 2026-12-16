@@ -196,6 +196,8 @@ public class AdvancedServerList<F>{
             }
         }
         
+        textCenterUtil.load();
+        
         if(fileHandler().loadProfiles()){
             plugin().pluginLogger().success("Successfully loaded <white>%d</white> profile(s)!", fileHandler().profiles().size());
         }else{

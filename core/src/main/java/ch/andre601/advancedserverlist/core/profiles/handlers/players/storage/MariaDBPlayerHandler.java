@@ -14,7 +14,7 @@ public class MariaDBPlayerHandler extends DatabasePlayerHandler{
     public void dependencies(){
         super.dependencies();
         
-        dependencies.add(new Dependency("org.mariadb.jdbc", "mariadb-java-client", core().versions().get("mariadb")));
-        dependencies.add(new Dependency("org.flywaydb", "flyway-mysql", core().versions().get("flyway")));
+        dependencies.add(new Dependency("org{}mariadb.jdbc", "mariadb-java-client", core().versions().get("mariadb")));
+        dependencies.add(new Dependency("org{}flywaydb", "flyway-mysql", core().versions().get("flyway")));
     }
 }
