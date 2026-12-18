@@ -86,8 +86,20 @@ public class PaperCore extends JavaPlugin implements PluginCore<CachedServerIcon
     		Class.forName("io.papermc.paper.command.brigadier.CommandSourceStack");
     	}catch(ClassNotFoundException ex){
     		printOutdatedPaper();
+            
+            getServer().getPluginManager().disablePlugin(this);
     		return;
     	}
+        
+        try{
+            // Check if Paper uses the Geyser fork (Thanks guys... reeeeally love this)
+            Class.forName("org.geysermc.configurate.yaml.YamlConfigurationLoader");
+            pluginLogger().warn("Detected Geyser Fork of Configurate (Down)loading Configurate...");
+            
+            downloadLibrary("org{}spongepowered", "configurate-yaml", "4.2.0");
+        }catch(ClassNotFoundException ex){
+            // Do nothing
+        }
         
         this.commandHandler = new PaperCommandManagerInterface(this);
         this.core = AdvancedServerList.init(this, new PaperPlayerPlaceholders(), new PaperServerPlaceholders(this));

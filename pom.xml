@@ -42,7 +42,7 @@
         <project.build.build_id/>
         <skipTests>true</skipTests>
         
-        <plugin.version>6.0.0-b3</plugin.version>
+        <plugin.version>6.0.0-b4</plugin.version>
         <plugin.description>Create multiple Server lists based on conditions.</plugin.description>
         
         <api.version>5.0.0</api.version>

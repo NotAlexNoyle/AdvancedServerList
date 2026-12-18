@@ -138,7 +138,8 @@ public class AdvancedServerList<F>{
     }
     
     public void disable(){
-        playerHandler().save();
+        if(playerHandler() != null)
+            playerHandler().save();
         
         if(updateChecker != null){
             plugin().pluginLogger().info("[-] Disabling Update Checker...");
