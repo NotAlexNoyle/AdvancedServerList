@@ -19,13 +19,13 @@ AdvancedServerList is available on the following places (Please note the current
     
     :octicons-check-24:{ style="color: var(--md-badge-fg--success);" } **Actively updated!**
 
--   [:simple-codeberg: **Codeberg**][codeberg]{ target="_blank" rel="nofollow" }
+-   [:fontawesome-solid-paper-plane: **HangarMC**][hangar]{ target="_blank" rel="nofollow" }
     
     ----
     
     :octicons-check-24:{ style="color: var(--md-badge-fg--success);" } **Actively updated!**
 
--   [:fontawesome-solid-paper-plane: **HangarMC**][hangar]{ target="_blank" rel="nofollow" }
+-   [:simple-codeberg: **Codeberg**][codeberg]{ target="_blank" rel="nofollow" }
     
     ----
     
@@ -123,7 +123,7 @@ Here is a quick table showing the jar file name with the platforms it is made fo
 
 | Jar file name                                                                       | Platforms             |
 |-------------------------------------------------------------------------------------|-----------------------|
-| `AdvancedServerList-Paper-{version}.jar`{ data-md-component="plugin-version" }      | Paper                 |
+| `AdvancedServerList-Paper-{version}.jar`{ data-md-component="plugin-version" }      | Paper, Purpur, Folia  |
 | `AdvancedServerList-Velocity-{version}.jar`{ data-md-component="plugin-version" }   | Velocity              |
 
 After you added it to your plugins folder - alongside any other dependency you may want - (re)start your server or proxy to enable the plugin.  
@@ -135,6 +135,10 @@ When you install AdvancedServerList for the first time should it have created th
 ```
 AdvancedServerList/ # advancedserverlist/ on Velocity
 ├── favicons/
+├── fonts/
+│   ├── .fonts-downloaded
+│   └── minecraft/
+│       └── <different font files>
 ├── profiles/
 │   └── default.yml
 └── config.yml
@@ -144,6 +148,13 @@ Let's cover the files and folders...
 #### Favicons folder
 
 This folder allows you to store PNG images that should be used as favicons by the plugin. A favicon from this folder can be used by referencing the name (Including the `.png` file extension) in the [`favicon` option of the server list profile](../profiles/options/favicon.md).
+
+#### Fonts folder
+
+Since `v6.0.0-b2` does the plugin download JSON files from a GitHub Repository, which contains different character widths for the default fonts available in Minecraft.  
+These JSON files are used for the Text-center functionality of the MOTD.
+
+Downloads only happen once and only if the `.fonts-downloaded` file isn't present, and also only for not-yet downloaded font files.
 
 #### Profiles folder and default.yml { #profiles-folder-and-default-yml }
 
@@ -384,6 +395,7 @@ These functions include, but aren't limited to:
 - Disabling/Enabling debug mode.
 - Setting how long favicons should be cached for.
 - Disabling/Enabling features of the plugin while the plugin Maintenance is active.
+- Setting the storage type and location for cached players.
 - The config version used for migration. Don't touch this, or it may reset your config.
 
 Similar to the default.yml is this file containing comments to try and explain the settings in questions.  
@@ -626,6 +638,7 @@ There are certain files and folders that get created when certain events happen:
 - A `backups` folder containing old config.yml files.  
     This folder is created when AdvancedServerList migrates your old config to a new version. This allows you to transfer settings over in case the migration didn't work properly.  
     Each backup will have the name pattern `config-<date>.yml` with `<date>` being the date and time of when this file has been created.
+- A `libs` folder containing downloaded libraries. These libraries are only downloaded under specific circumstances (i.e. for supporting Database storage, or for supporting features that the Server/proxy doesn't provide libraries for already).
 
 ## 3. Creating your first profile { #creating-your-first-profile }
 
