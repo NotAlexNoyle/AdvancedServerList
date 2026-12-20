@@ -177,7 +177,7 @@ public class MiniMOTDConfigMigrator{
             .indent(2)
             .nodeStyle(NodeStyle.BLOCK)
             .defaultOptions(option -> option.serializers(builder -> {
-                builder.register(ServerListProfile.class, ProfileSerializer.SERVER_LIS_PROFILE_SERIALIZER);
+                builder.register(ServerListProfile.class, ProfileSerializer.SERVER_LIST_PROFILE_SERIALIZER);
                 builder.register(ProfileEntry.class, ProfileSerializer.PROFILE_ENTRY_SERIALIZER);
             }))
             .build();

@@ -124,7 +124,7 @@ public class FileHandler{
         
         YamlConfigurationLoader loader = YamlConfigurationLoader.builder()
             .defaultOptions(opts -> opts.serializers(build -> {
-                build.register(ServerListProfile.class, ProfileSerializer.SERVER_LIS_PROFILE_SERIALIZER);
+                build.register(ServerListProfile.class, ProfileSerializer.SERVER_LIST_PROFILE_SERIALIZER);
                 build.register(ProfileEntry.class, ProfileSerializer.PROFILE_ENTRY_SERIALIZER);
             }))
             .path(filePath)
@@ -239,7 +239,7 @@ public class FileHandler{
     public ConfigurationNode getConfigurationNode(Path path){
         YamlConfigurationLoader loader = YamlConfigurationLoader.builder()
             .defaultOptions(opts -> opts.serializers(build -> {
-                build.register(ServerListProfile.class, ProfileSerializer.SERVER_LIS_PROFILE_SERIALIZER);
+                build.register(ServerListProfile.class, ProfileSerializer.SERVER_LIST_PROFILE_SERIALIZER);
                 build.register(ProfileEntry.class, ProfileSerializer.PROFILE_ENTRY_SERIALIZER);
             }))
             .path(path)

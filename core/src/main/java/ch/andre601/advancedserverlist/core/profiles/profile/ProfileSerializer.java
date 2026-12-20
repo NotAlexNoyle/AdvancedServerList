@@ -39,7 +39,7 @@ import java.util.List;
 
 @NullMarked
 public class ProfileSerializer{
-    public static final ServerLisProfileSerializer SERVER_LIS_PROFILE_SERIALIZER = new ServerLisProfileSerializer();
+    public static final ServerLisProfileSerializer SERVER_LIST_PROFILE_SERIALIZER = new ServerLisProfileSerializer();
     public static final ProfileEntrySerializer PROFILE_ENTRY_SERIALIZER = new ProfileEntrySerializer();
     
     private static String value(@Nullable String value){
