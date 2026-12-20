@@ -6,23 +6,26 @@ To ensure proper safety and support are only certain versions and Platforms of A
 
 | Major Version | Supported |
 |---------------|-----------|
-| v5            | Yes       |
-| v4            | Yes*      |
-| v3            | No**      |
+| v6            | Yes       |
+| v5            | Yes*      |
+| v4            | Yes**     |
+| v3            | No        |
 | v2            | No        |
 | v1            | No        |
 
 \*Only receives support but no updates or bug fixes.  
-\*\*Support ended on December 31st, 2024.
+\*\*Support ends on December 31st, 2026.
 
 ## Supported Server/Proxy Versions
 
 | Server/Proxy Version* | Supported |
 |-----------------------|-----------|
+| 26.4.x                | Yes       |
+| 26.3                  | Yes       |
 | 26.2                  | Yes       |
 | 26.1.x                | Yes       |
-| 1.21.x                | Yes       |
-| 1.20.x                | Yes       |
+| 1.21.x                | No        |
+| 1.20.x                | No        |
 | 1.19.x                | No        |
 | 1.18.x                | No        |
 | 1.17.x                | No        |
@@ -44,9 +47,9 @@ To ensure proper safety and support are only certain versions and Platforms of A
 
 | Server | Supported |
 |--------|-----------|
-| Spigot | No        |
 | Paper  | Yes       |
 | Purpur | Yes*      |
+| Spigot | No        |
 | Mohist | No        |
 
 \*Support hasn't actively been tested, but should work without issues.
@@ -55,6 +58,6 @@ To ensure proper safety and support are only certain versions and Platforms of A
 
 | Proxy      | Supported |
 |------------|-----------|
+| Velocity   | Yes       |
 | BungeeCord | No        |
 | Waterfall  | No        |
-| Velocity   | Yes       |

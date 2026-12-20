@@ -58,7 +58,7 @@ public class ModrinthVersionUploader{
         "26.1", "26.1.1", "26.1.2",
         "26.2",
         "26.3",
-        "26.4"
+        "26.4", "26.4.1"
     );
     private final List<String> versions = List.of(
         "1.20", "1.20.1", "1.20.2", "1.20.3", "1.20.4", "1.20.5", "1.20.6",
@@ -66,7 +66,7 @@ public class ModrinthVersionUploader{
         "26.1", "26.1.1", "26.1.2",
         "26.2",
         "26.3",
-        "26.4"
+        "26.4", "26.4.1"
     );
     
     private final ModrinthAPI api;

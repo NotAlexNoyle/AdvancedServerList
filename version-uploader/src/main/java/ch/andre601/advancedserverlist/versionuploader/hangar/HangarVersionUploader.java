@@ -121,8 +121,8 @@ public class HangarVersionUploader{
                 Platform.VELOCITY, velocityDependencies
             ),
             Map.of(
-                Platform.PAPER, List.of("1.20.6", "1.21.x", "26.1.x", "26.2", "26.3", "26.4"),
-                Platform.VELOCITY, List.of("3.2", "3.3", "3.4")
+                Platform.PAPER, List.of("1.20.6-26.x"),
+                Platform.VELOCITY, List.of("3.2-4.x")
             ),
             changelog.replace("\r\n", "\n"),
             fileInfo,
@@ -165,7 +165,7 @@ public class HangarVersionUploader{
                 LOGGER.info("Uploading release...");
                 return client.execute(post, response -> {
                     if(response.getCode() != 200){
-                        String body = EntityUtils.toString(response.getEntity(), StandardCharsets.UTF_8);
+                        String body = EntityUtils.toString(response.getEntity(), StandardCharsets.UTF_8, Integer.MAX_VALUE);
                         
                         throw new RuntimeException(String.format(
                             "Received non-successful response while uploading release.\nCode: %d\nMessage: %s\nBody: %s",
@@ -176,7 +176,7 @@ public class HangarVersionUploader{
                     }
                     LOGGER.info("Successfully uploaded new release on Hangar!");
                     
-                    String body = EntityUtils.toString(response.getEntity(), StandardCharsets.UTF_8);
+                    String body = EntityUtils.toString(response.getEntity(), StandardCharsets.UTF_8, Integer.MAX_VALUE);
                     try{
                         JsonObject json = GSON.fromJson(body, JsonObject.class);
                         if(json == null)
@@ -218,7 +218,7 @@ public class HangarVersionUploader{
                 return null;
             }
             
-            final String json = EntityUtils.toString(response.getEntity(), StandardCharsets.UTF_8);
+            final String json = EntityUtils.toString(response.getEntity(), StandardCharsets.UTF_8, Integer.MAX_VALUE);
             final JsonObject jsonObject = GSON.fromJson(json, JsonObject.class);
             final String token = jsonObject.getAsJsonPrimitive("token").getAsString();
             final long expiresIn = jsonObject.getAsJsonPrimitive("expiresIn").getAsLong();
