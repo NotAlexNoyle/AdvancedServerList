@@ -30,6 +30,7 @@ import ch.andre601.advancedserverlist.api.profiles.ProfileEntry;
 import ch.andre601.advancedserverlist.core.AdvancedServerList;
 import ch.andre601.advancedserverlist.core.interfaces.PluginLogger;
 import ch.andre601.advancedserverlist.core.interfaces.commands.CmdSender;
+import ch.andre601.advancedserverlist.core.profiles.ServerListProfile;
 import ch.andre601.advancedserverlist.core.profiles.profile.ProfileSerializer;
 import net.minecrell.serverlistplus.core.ServerListPlusCore;
 import net.minecrell.serverlistplus.core.config.PersonalizedStatusConf;
@@ -136,7 +137,7 @@ public class SLPConfigMigrator{
             return 0;
         }
         
-        ProfileEntry.Builder builder = ProfileEntry.empty().builder();
+        ProfileEntry.Builder profileBuilder = ProfileEntry.empty().builder();
         List<ProfileEntry.Builder> profiles = new ArrayList<>();
         
         List<List<String>> motds = resolveMotds(conf.Description);
@@ -155,15 +156,15 @@ public class SLPConfigMigrator{
             }
         }
         
-        apply(motds, builder, profiles, ProfileEntry.Builder::motd);
-        apply(favicons, builder, profiles, ProfileEntry.Builder::favicon);
-        apply(hovers, builder, profiles, ProfileEntry.Builder::players);
-        apply(maxPlayers, builder, profiles, (build, count) -> build.maxPlayersEnabled(NullBool.TRUE).maxPlayersCount(String.valueOf(count)));
-        apply(playerCount, builder, profiles, ProfileEntry.Builder::playerCountText);
+        apply(motds, profileBuilder, profiles, ProfileEntry.Builder::motd);
+        apply(favicons, profileBuilder, profiles, ProfileEntry.Builder::favicon);
+        apply(hovers, profileBuilder, profiles, ProfileEntry.Builder::players);
+        apply(maxPlayers, profileBuilder, profiles, (build, count) -> build.maxPlayersEnabled(NullBool.TRUE).maxPlayersCount(String.valueOf(count)));
+        apply(playerCount, profileBuilder, profiles, ProfileEntry.Builder::playerCountText);
         
-        builder.hidePlayersEnabled(hidePlayers);
+        profileBuilder.hidePlayersEnabled(hidePlayers);
         
-        ProfileEntry entry = builder.build();
+        ProfileEntry entry = profileBuilder.build();
         List<ProfileEntry> profileEntries = profiles.stream()
             .map(ProfileEntry.Builder::build)
             .toList();
@@ -197,7 +198,10 @@ public class SLPConfigMigrator{
             .path(profile)
             .indent(2)
             .nodeStyle(NodeStyle.BLOCK)
-            .defaultOptions(opt -> opt.serializers(build -> build.register(ProfileEntry.class, ProfileSerializer.INSTANCE)))
+            .defaultOptions(opt -> opt.serializers(builder -> {
+                builder.register(ServerListProfile.class, ProfileSerializer.SERVER_LIS_PROFILE_SERIALIZER);
+                builder.register(ProfileEntry.class, ProfileSerializer.PROFILE_ENTRY_SERIALIZER);
+            }))
             .build();
         
         ConfigurationNode node;
@@ -368,7 +372,7 @@ public class SLPConfigMigrator{
     private static <T> void apply(List<T> list, ProfileEntry.Builder builder, List<ProfileEntry.Builder> profiles,
                                   BiConsumer<ProfileEntry.Builder, T> builderConsumer){
         if(list.size() == 1){
-            builderConsumer.accept(builder, list.get(0));
+            builderConsumer.accept(builder, list.getFirst());
         }else
         if(list.size() > 1){
             for(int i = 0; i < list.size(); i++){

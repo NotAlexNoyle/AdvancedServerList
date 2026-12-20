@@ -78,11 +78,12 @@ public class ProfileManager{
     }
     
     public static ServerListProfile resolveProfile(AdvancedServerList<?> core, GenericPlayer player, GenericServer server){
-        for(ServerListProfile profile : core.fileHandler().profiles()){
+        for(ServerListProfile.Holder holder : core.fileHandler().profiles()){
+            ServerListProfile profile = holder.profile();
             if(profile.isInvalidProfile())
                 continue;
             
-            if(profile.evalConditions(core, player, server))
+            if(profile.evalConditions(core, player, server, holder.file()))
                 return profile;
         }
         

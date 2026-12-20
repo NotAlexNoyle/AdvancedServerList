@@ -75,7 +75,7 @@ public interface PluginCore<F>{
     
     IDialogList.IDialogListBuilder createDialogListBuilder(String title);
     
-    IDialog.IDialogBuilder createDialogBuilder(String title, ServerListProfile profile, int profilesPosition);
+    IDialog.IDialogBuilder createDialogBuilder(String title, ServerListProfile.Holder holder, int profilesPosition);
     
     default boolean isDebugEnabled(){
         if(core() == null)

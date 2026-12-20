@@ -25,7 +25,9 @@
 
 package ch.andre601.advancedserverlist.core.profiles.profile;
 
+import ch.andre601.advancedserverlist.api.objects.NullBool;
 import ch.andre601.advancedserverlist.api.profiles.ProfileEntry;
+import ch.andre601.advancedserverlist.core.profiles.ServerListProfile;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 import org.spongepowered.configurate.ConfigurationNode;
@@ -33,36 +35,80 @@ import org.spongepowered.configurate.serialize.SerializationException;
 import org.spongepowered.configurate.serialize.TypeSerializer;
 
 import java.lang.reflect.Type;
+import java.util.List;
 
 @NullMarked
-public class ProfileSerializer implements TypeSerializer<ProfileEntry>{
-    public static final ProfileSerializer INSTANCE = new ProfileSerializer();
+public class ProfileSerializer{
+    public static final ServerLisProfileSerializer SERVER_LIS_PROFILE_SERIALIZER = new ServerLisProfileSerializer();
+    public static final ProfileEntrySerializer PROFILE_ENTRY_SERIALIZER = new ProfileEntrySerializer();
     
-    @Override
-    public ProfileEntry deserialize(Type type, ConfigurationNode node){
-        return ProfileManager.retrieveProfileEntry(node);
+    private static String value(@Nullable String value){
+        return (value == null) ? "0" : value;
     }
     
-    @Override
-    public void serialize(Type type, @Nullable ProfileEntry profile, ConfigurationNode node) throws SerializationException{
-        if(profile == null){
-            node.raw(null);
-            return;
+    private static boolean bool(NullBool nullBool){
+        return nullBool.getOrDefault(false);
+    }
+    
+    public static class ServerLisProfileSerializer implements TypeSerializer<ServerListProfile>{
+        @Override
+        public ServerListProfile deserialize(Type type, ConfigurationNode node) throws SerializationException{
+            int priority = node.node("priority").getInt();
+            String condition = node.node("condition").getString();
+            
+            List<ProfileEntry> profiles = node.node("profiles").getList(ProfileEntry.class);
+            
+            ProfileEntry defaultProfile = node.get(ProfileEntry.class);
+            
+            return new ServerListProfile(priority, condition, defaultProfile, profiles);
         }
         
-        node.node("motd").set(profile.motd());
-        node.node("favicon").set(profile.favicon());
-        ConfigurationNode playerCount = node.node("playerCount");
+        @Override
+        public void serialize(Type type, @Nullable ServerListProfile profile, ConfigurationNode node) throws SerializationException{
+            if(profile == null){
+                node.raw(null);
+                return;
+            }
+            
+            node.node("priority").set(profile.priority());
+            node.node("condition").set(profile.condition());
+            
+            node.node("profiles").setList(ProfileEntry.class, profile.profiles());
+            node.set(ProfileEntry.class, profile.defaultProfile());
+        }
+    }
+    
+    public static class ProfileEntrySerializer implements TypeSerializer<ProfileEntry>{
         
-        playerCount.node("hover").set(profile.players());
-        playerCount.node("text").set(profile.playerCountText());
-        playerCount.node("hidePlayers").set(profile.hidePlayersEnabled().getOrDefault(false));
-        playerCount.node("hidePlayersHover").set(profile.hidePlayersHoverEnabled().getOrDefault(false));
-        playerCount.node("extraPlayers", "enabled").set(profile.extraPlayersEnabled().getOrDefault(false));
-        playerCount.node("extraPlayers", "amount").set((profile.extraPlayersCount() == null) ? "0" : profile.extraPlayersCount());
-        playerCount.node("maxPlayers", "enabled").set(profile.maxPlayersEnabled().getOrDefault(false));
-        playerCount.node("maxPlayers", "amount").set((profile.maxPlayersCount() == null) ? "0" : profile.maxPlayersCount());
-        playerCount.node("onlinePlayers", "enabled").set(profile.onlinePlayersEnabled().getOrDefault(false));
-        playerCount.node("onlinePlayers", "amount").set(profile.onlinePlayersCount() == null ? "0" : profile.onlinePlayersCount());
+        @Override
+        public ProfileEntry deserialize(Type type, ConfigurationNode node) throws SerializationException{
+            return ProfileManager.retrieveProfileEntry(node);
+        }
+        
+        @Override
+        public void serialize(Type type, @Nullable ProfileEntry profile, ConfigurationNode node) throws SerializationException{
+            if(profile == null){
+                node.raw(null);
+                return;
+            }
+            
+            node.node("motd").set(profile.motd());
+            node.node("favicon").set(profile.favicon());
+            
+            ConfigurationNode playerCount = node.node("playerCount");
+            playerCount.node("hover").set(profile.players());
+            playerCount.node("text").set(profile.playerCountText());
+            playerCount.node("hidePlayers").set(bool(profile.hidePlayersEnabled()));
+            playerCount.node("hidePlayersHover").set(bool(profile.hidePlayersHoverEnabled()));
+            
+            playerCount.node("extraPlayers", "enabled").set(bool(profile.extraPlayersEnabled()));
+            playerCount.node("extraPlayers", "amount").set(value(profile.extraPlayersCount()));
+            
+            playerCount.node("maxPlayers", "enabled").set(bool(profile.maxPlayersEnabled()));
+            playerCount.node("maxPlayers", "amount").set(value(profile.maxPlayersCount()));
+            
+            playerCount.node("onlinePlayers", "enabled").set(bool(profile.onlinePlayersEnabled()));
+            playerCount.node("onlinePlayers", "amount").set(value(profile.onlinePlayersCount()));
+        }
     }
 }

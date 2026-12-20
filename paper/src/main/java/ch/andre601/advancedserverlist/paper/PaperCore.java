@@ -250,8 +250,8 @@ public class PaperCore extends JavaPlugin implements PluginCore<CachedServerIcon
     }
     
     @Override
-    public IDialog.IDialogBuilder createDialogBuilder(String title, ServerListProfile profile, int profilesPosition){
-        return PaperDialog.PaperDialogBuilder.create(core(), title, profile, profilesPosition);
+    public IDialog.IDialogBuilder createDialogBuilder(String title, ServerListProfile.Holder holder, int profilesPosition){
+        return PaperDialog.PaperDialogBuilder.create(core(), title, holder, profilesPosition);
     }
     
     public WorldCache worldCache(){

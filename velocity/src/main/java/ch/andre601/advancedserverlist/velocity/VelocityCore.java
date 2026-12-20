@@ -235,7 +235,7 @@ public class VelocityCore implements PluginCore<Favicon>{
     }
     
     @Override
-    public IDialog.IDialogBuilder createDialogBuilder(String title, ServerListProfile profile, int profilesPosition){
+    public IDialog.IDialogBuilder createDialogBuilder(String title, ServerListProfile.Holder holder, int profilesPosition){
         return null;
     }
     

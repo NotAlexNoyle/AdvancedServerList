@@ -44,10 +44,7 @@ import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.List;
-import java.util.Locale;
+import java.util.*;
 
 public class FileHandler{
     
@@ -57,7 +54,7 @@ public class FileHandler{
     private final Path config;
     private final Path profilesFolder;
     
-    private final List<ServerListProfile> profiles = new ArrayList<>();
+    private List<ServerListProfile.Holder> profiles = new ArrayList<>();
     
     private ConfigurationNode node = null;
     
@@ -69,14 +66,14 @@ public class FileHandler{
         this.profilesFolder = core.plugin().folderPath().resolve("profiles");
     }
     
-    public List<ServerListProfile> profiles(){
+    public List<ServerListProfile.Holder> profiles(){
         return profiles;
     }
     
     public ServerListProfile profile(String file){
-        for(ServerListProfile profile : profiles){
-            if(profile.file().equalsIgnoreCase(file))
-                return profile;
+        for(ServerListProfile.Holder holder : profiles){
+            if(holder.file().equalsIgnoreCase(file))
+                return holder.profile();
         }
         
         return null;
@@ -126,7 +123,10 @@ public class FileHandler{
         }
         
         YamlConfigurationLoader loader = YamlConfigurationLoader.builder()
-            .defaultOptions(opts -> opts.serializers(build -> build.register(ProfileEntry.class, ProfileSerializer.INSTANCE)))
+            .defaultOptions(opts -> opts.serializers(build -> {
+                build.register(ServerListProfile.class, ProfileSerializer.SERVER_LIS_PROFILE_SERIALIZER);
+                build.register(ProfileEntry.class, ProfileSerializer.PROFILE_ENTRY_SERIALIZER);
+            }))
             .path(filePath)
             .nodeStyle(NodeStyle.BLOCK)
             .build();
@@ -143,10 +143,7 @@ public class FileHandler{
             return false;
         
         try{
-            node.node("priority").set(priority);
-            node.node("condition").set(condition);
-            node.node("profiles").setList(ProfileEntry.class, profiles);
-            node.set(ProfileEntry.class, defaultProfile);
+            node.set(ServerListProfile.class, new ServerListProfile(priority, condition, defaultProfile, profiles));
             
             loader.save(node);
             return true;
@@ -208,35 +205,43 @@ public class FileHandler{
     }
     
     public boolean reloadProfiles(){
-        profiles.clear();
-        
-        File[] files = profilesFolder.toFile().listFiles(((dir, name) -> name.endsWith(".yml")));
+        File[] files = profilesFolder.toFile().listFiles((dir, name) -> name.endsWith(".yml"));
         if(files == null || files.length == 0){
             logger.failure("Cannot load files from profiles folder! No valid YAML files present.");
             return false;
         }
         
+        List<ServerListProfile.Holder> profiles = new ArrayList<>();
         for(File file : files){
             ConfigurationNode tmp = getConfigurationNode(file.toPath());
             if(tmp == null)
                 continue;
             
-            profiles.add(ServerListProfile.Builder.resolve(file.getName(), tmp, logger).build());
-            logger.debugSuccess(FileHandler.class, "Loaded '<white>%s</white>'!", file.getName());
+            try{
+                profiles.add(new ServerListProfile.Holder(file.getName().toLowerCase(Locale.ROOT), tmp.get(ServerListProfile.class)));
+                logger.debugSuccess(FileHandler.class, "Loaded '<white>%s</white>'!", file.getName());
+            }catch(SerializationException ex){
+                logger.warn("Encountered a SerializationException while loading file <white>%s</white>", ex, file.getName());
+            }
         }
         
         if(profiles.isEmpty()){
-            logger.failure("Couldn't load any profile from profiles folder!");
+            logger.failure("Couldn't load any profile from profiles folder! Skip updating loaded profiles...");
             return false;
         }
         
-        profiles.sort(Comparator.comparing(ServerListProfile::priority).reversed());
-        return !profiles.isEmpty();
+        profiles.sort(Comparator.<ServerListProfile.Holder>comparingInt(
+            holder -> holder.profile().priority()).reversed()
+        );
+        return !(this.profiles = profiles).isEmpty();
     }
     
     public ConfigurationNode getConfigurationNode(Path path){
         YamlConfigurationLoader loader = YamlConfigurationLoader.builder()
-            .defaultOptions(opts -> opts.serializers(build -> build.register(ProfileEntry.class, ProfileSerializer.INSTANCE)))
+            .defaultOptions(opts -> opts.serializers(build -> {
+                build.register(ServerListProfile.class, ProfileSerializer.SERVER_LIS_PROFILE_SERIALIZER);
+                build.register(ProfileEntry.class, ProfileSerializer.PROFILE_ENTRY_SERIALIZER);
+            }))
             .path(path)
             .build();
         

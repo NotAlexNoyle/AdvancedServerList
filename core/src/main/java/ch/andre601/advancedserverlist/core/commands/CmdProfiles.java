@@ -80,9 +80,9 @@ public record CmdProfiles(AdvancedServerList<?> core){
         String profileName = CommandHandler.profileName(profile);
         String copyName = CommandHandler.profileName(name);
         
-        ServerListProfile original = CommandHandler.profile(core(), profileName);
+        ServerListProfile.Holder holder = CommandHandler.profile(core(), profileName);
         
-        if(original == null){
+        if(holder == null){
             sender.sendErrorMsg("<red>A profile with name </red>%s<red> does not exist.", profile);
             return;
         }
@@ -109,7 +109,10 @@ public record CmdProfiles(AdvancedServerList<?> core){
                 .path(profilePath)
                 .indent(2)
                 .nodeStyle(NodeStyle.BLOCK)
-                .defaultOptions(opt -> opt.serializers(builder -> builder.register(ProfileEntry.class, ProfileSerializer.INSTANCE)))
+                .defaultOptions(opt -> opt.serializers(builder -> {
+                    builder.register(ServerListProfile.class, ProfileSerializer.SERVER_LIS_PROFILE_SERIALIZER);
+                    builder.register(ProfileEntry.class, ProfileSerializer.PROFILE_ENTRY_SERIALIZER);
+                }))
                 .build();
             
             ConfigurationNode node;
@@ -124,12 +127,7 @@ public record CmdProfiles(AdvancedServerList<?> core){
             }
             
             try{
-                node.node("priority").set(original.priority());
-                node.node("condition").set(original.condition());
-                
-                node.node("profiles").setList(ProfileEntry.class, original.profiles());
-                
-                node.set(ProfileEntry.class, original.defaultProfile());
+                node.set(ServerListProfile.class, holder.profile());
             }catch(SerializationException ex){
                 sender.sendErrorMsg("<red>Encountered a SerializationException while copying values from </red>%s<red> to </red>%s<red>.", profileName, copyName);
                 sender.sendErrorMsg("<red>Please see the server console for further details.");
@@ -164,13 +162,15 @@ public record CmdProfiles(AdvancedServerList<?> core){
             return;
         }
         
-        ServerListProfile slp = CommandHandler.profile(core(), profile);
-        if(slp == null){
+        ServerListProfile.Holder holder = CommandHandler.profile(core(), profile);
+        if(holder == null){
             sender.sendErrorMsg("<red>A profile with name </red>%s<red> does not exist.", profile);
             return;
         }
         
-        IDialogList.IDialogListBuilder listBuilder = core().plugin().createDialogListBuilder(slp.file());
+        ServerListProfile slp = holder.profile();
+        
+        IDialogList.IDialogListBuilder listBuilder = core().plugin().createDialogListBuilder(holder.file());
         String warning = """
             <gold><bold>WARNING!</bold></gold>
             
@@ -180,12 +180,12 @@ public record CmdProfiles(AdvancedServerList<?> core){
         listBuilder.appendBody(warning);
         
         listBuilder.appendDialog(
-            createDialog("Main Settings", warning, slp, slp.defaultProfile(), slp.priority(), slp.condition(), -1)
+            createDialog("Main Settings", warning, holder, slp.defaultProfile(), slp.priority(), slp.condition(), -1)
         );
         
         for(int i = 0; i < slp.profiles().size(); i++){
             listBuilder.appendDialog(
-                createDialog("Profiles #" + (i + 1), warning, slp, slp.profiles().get(i), -1, null, i)
+                createDialog("Profiles #" + (i + 1), warning, holder, slp.profiles().get(i), -1, null, i)
             );
         }
         
@@ -206,15 +206,17 @@ public record CmdProfiles(AdvancedServerList<?> core){
             return;
         }
         
-        ServerListProfile slp = CommandHandler.profile(core(), profile);
+        ServerListProfile.Holder holder = CommandHandler.profile(core(), profile);
         
-        if(slp == null){
+        if(holder == null){
             sender.sendErrorMsg("<red>Unable to find profile with name </red>%s<red>.", profile);
             sender.sendErrorMsg("<red>Make sure you typed it correctly.");
             return;
         }
         
-        ProfileOptionsSender optionsSender = new ProfileOptionsSender(slp.file());
+        ServerListProfile slp = holder.profile();
+        
+        ProfileOptionsSender optionsSender = new ProfileOptionsSender(holder.file());
         
         optionsSender
             .append(
@@ -315,9 +317,7 @@ public record CmdProfiles(AdvancedServerList<?> core){
         sender.sendPrefixedMsg("Available Profiles:");
         sender.sendMsg("<dark_grey>|");
         
-        List<ServerListProfile> profiles = core().fileHandler().profiles().stream()
-            .sorted(Comparator.comparingInt(ServerListProfile::priority).reversed())
-            .toList();
+        List<ServerListProfile.Holder> profiles = core().fileHandler().profiles();
         
         if(profiles.isEmpty()){
             sender.sendMsg("<dark_grey></dark_grey> <i>No profiles found.</i>");
@@ -332,7 +332,7 @@ public record CmdProfiles(AdvancedServerList<?> core){
                     "</hover>" +
                     "</aqua>",
                     (i + 1) == profiles.size() ? "" : "-",
-                    hover(profiles.get(i)),
+                    hover(profiles.get(i).profile()),
                     profiles.get(i).file(),
                     profiles.get(i).file()
                 );
@@ -410,13 +410,13 @@ public record CmdProfiles(AdvancedServerList<?> core){
     private IDialog<?> createDialog(
         String title,
         String warning,
-        ServerListProfile slp,
+        ServerListProfile.Holder holder,
         ProfileEntry entry,
         int priority,
         String condition,
         int index
     ){
-        IDialog.IDialogBuilder builder = core.plugin().createDialogBuilder(title, slp, index);
+        IDialog.IDialogBuilder builder = core.plugin().createDialogBuilder(title, holder, index);
         builder.appendBody(warning);
         
         if(index < 0){

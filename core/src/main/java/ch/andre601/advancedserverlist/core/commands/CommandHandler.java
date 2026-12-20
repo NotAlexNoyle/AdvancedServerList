@@ -46,11 +46,13 @@ public class CommandHandler{
         String value = getOptionValue(context.getOrDefault("value", null));
         String option = context.command().commandMeta().getOrDefault(OPTION, "");
         
-        ServerListProfile slp = profile(core, profile);
-        if(slp == null){
+        ServerListProfile.Holder holder = profile(core, profile);
+        if(holder == null){
             sender.sendErrorMsg("<red>No profile with name</red> %s <red>found!", profile);
             return;
         }
+        
+        ServerListProfile slp = holder.profile();
         
         int priority = slp.priority();
         String condition = slp.condition();
@@ -310,7 +312,7 @@ public class CommandHandler{
         }
     }
     
-    public static ServerListProfile profile(AdvancedServerList<?> core, String name){
+    public static ServerListProfile.Holder profile(AdvancedServerList<?> core, String name){
         return core.fileHandler().profiles().stream()
             .filter(p -> p.file().equalsIgnoreCase(profileName(name)))
             .findFirst()

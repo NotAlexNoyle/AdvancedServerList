@@ -29,16 +29,16 @@ import ch.andre601.advancedserverlist.core.AdvancedServerList;
 import ch.andre601.advancedserverlist.core.interfaces.PluginLogger;
 import org.spongepowered.configurate.ConfigurateException;
 import org.spongepowered.configurate.ConfigurationNode;
-import org.spongepowered.configurate.NodePath;
 import org.spongepowered.configurate.transformation.ConfigurationTransformation;
-import org.spongepowered.configurate.transformation.TransformAction;
 
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.Properties;
 
+import static org.spongepowered.configurate.NodePath.path;
+import static org.spongepowered.configurate.transformation.TransformAction.rename;
+
 public class ConfigMigrator{
-    
     public static final int LATEST = resolveConfigVersion();
     
     private ConfigMigrator(){}
@@ -61,7 +61,7 @@ public class ConfigMigrator{
     
     public static ConfigurationTransformation tenToEleven(){
         return ConfigurationTransformation.builder()
-            .addAction(NodePath.path(), (path, value) -> {
+            .addAction(path(), (path, value) -> {
                 ConfigurationNode storage = value.node("storage");
                 storage.node("type").set("json");
                 storage.node("url").set("localhost");
@@ -78,13 +78,13 @@ public class ConfigMigrator{
     
     public static ConfigurationTransformation nineToTen(){
         return ConfigurationTransformation.builder()
-            .addAction(NodePath.path("faviconStrategy"), TransformAction.rename("faviconResizeStrategy"))
+            .addAction(path("faviconStrategy"), rename("faviconResizeStrategy"))
             .build();
     }
     
     public static ConfigurationTransformation eightToNine(){
         return ConfigurationTransformation.builder()
-            .addAction(NodePath.path(), (path, value) -> {
+            .addAction(path(), (path, value) -> {
                 value.node("faviconStrategy").set("resize");
                 
                 return null;
@@ -94,7 +94,7 @@ public class ConfigMigrator{
     
     public static ConfigurationTransformation sevenToEight(){
         return ConfigurationTransformation.builder()
-            .addAction(NodePath.path("disableDuringMaintenance"), (path, value) -> {
+            .addAction(path("disableDuringMaintenance"), (path, value) -> {
                 value.node("hidePlayersHover").set(true);
                 
                 return null;
@@ -104,7 +104,7 @@ public class ConfigMigrator{
     
     public static ConfigurationTransformation sixToSeven(){
         return ConfigurationTransformation.builder()
-            .addAction(NodePath.path(), (path, value) -> {
+            .addAction(path(), (path, value) -> {
                 value.node("printBanner").set(true);
                 
                 return null;
@@ -114,7 +114,7 @@ public class ConfigMigrator{
     
     public static ConfigurationTransformation fiveToSix(){
         return ConfigurationTransformation.builder()
-            .addAction(NodePath.path("disableDuringMaintenance"), (path, value) -> {
+            .addAction(path("disableDuringMaintenance"), (path, value) -> {
                 value.node("onlinePlayers").set(true);
                 
                 return null;
@@ -124,7 +124,7 @@ public class ConfigMigrator{
     
     public static ConfigurationTransformation fourToFive(){
         return ConfigurationTransformation.builder()
-            .addAction(NodePath.path(), (path, value) -> {
+            .addAction(path(), (path, value) -> {
                 value.node("disableDuringMaintenance", "motd").set(true);
                 value.node("disableDuringMaintenance", "favicon").set(true);
                 value.node("disableDuringMaintenance", "hidePlayers").set(true);
@@ -140,7 +140,7 @@ public class ConfigMigrator{
     
     public static ConfigurationTransformation threeToFour(){
         return ConfigurationTransformation.builder()
-            .addAction(NodePath.path(), (path, value) -> {
+            .addAction(path(), (path, value) -> {
                 value.node("faviconCacheTime").set(1);
                 
                 return null;
@@ -150,7 +150,7 @@ public class ConfigMigrator{
     
     public static ConfigurationTransformation twoToThree(){
         return ConfigurationTransformation.builder()
-            .addAction(NodePath.path(), (path, value) -> {
+            .addAction(path(), (path, value) -> {
                 value.node("debug").set(false);
                 
                 return null;
@@ -160,12 +160,12 @@ public class ConfigMigrator{
     
     public static ConfigurationTransformation oneToTwo(){
         return ConfigurationTransformation.builder()
-            .addAction(NodePath.path("unknown_player"), (path, value) -> new Object[]{"unknownPlayer", "name"})
-            .addAction(NodePath.path("unknown_player_uuid"), (path, value) -> new Object[]{"unknownPlayer", "uuid"})
-            .addAction(NodePath.path("disable_cache"), TransformAction.rename("disableCache"))
-            .addAction(NodePath.path("check_updates"), TransformAction.rename("checkUpdates"))
-            .addAction(NodePath.path("send_statistics"), TransformAction.rename("sendStatistics"))
-            .addAction(NodePath.path(), (path, value) -> {
+            .addAction(path("unknown_player"), (path, value) -> new Object[]{"unknownPlayer", "name"})
+            .addAction(path("unknown_player_uuid"), (path, value) -> new Object[]{"unknownPlayer", "uuid"})
+            .addAction(path("disable_cache"), rename("disableCache"))
+            .addAction(path("check_updates"), rename("checkUpdates"))
+            .addAction(path("send_statistics"), rename("sendStatistics"))
+            .addAction(path(), (path, value) -> {
                 value.node("configVersion").set(LATEST);
                 
                 return null;

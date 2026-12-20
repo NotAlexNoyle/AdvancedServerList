@@ -32,6 +32,7 @@ import ch.andre601.advancedserverlist.core.interfaces.PluginLogger;
 import ch.andre601.advancedserverlist.core.interfaces.commands.CmdSender;
 import ch.andre601.advancedserverlist.core.migration.minimotd.serializing.MiniMOTDConfig;
 import ch.andre601.advancedserverlist.core.migration.minimotd.serializing.MiniMOTDSerializer;
+import ch.andre601.advancedserverlist.core.profiles.ServerListProfile;
 import ch.andre601.advancedserverlist.core.profiles.profile.ProfileSerializer;
 import org.spongepowered.configurate.ConfigurationNode;
 import org.spongepowered.configurate.hocon.HoconConfigurationLoader;
@@ -175,7 +176,10 @@ public class MiniMOTDConfigMigrator{
             .path(profile)
             .indent(2)
             .nodeStyle(NodeStyle.BLOCK)
-            .defaultOptions(option -> option.serializers(builder -> builder.register(ProfileEntry.class, ProfileSerializer.INSTANCE)))
+            .defaultOptions(option -> option.serializers(builder -> {
+                builder.register(ServerListProfile.class, ProfileSerializer.SERVER_LIS_PROFILE_SERIALIZER);
+                builder.register(ProfileEntry.class, ProfileSerializer.PROFILE_ENTRY_SERIALIZER);
+            }))
             .build();
         
         ConfigurationNode migrated;

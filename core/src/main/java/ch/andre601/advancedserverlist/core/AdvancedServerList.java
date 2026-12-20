@@ -291,7 +291,7 @@ public class AdvancedServerList<F>{
                         Description.of("The profile to edit."),
                         SuggestionProvider.suggesting(
                             fileHandler().profiles().stream()
-                                .map(ServerListProfile::file)
+                                .map(ServerListProfile.Holder::file)
                                 .map(Suggestion::suggestion)
                                 .toList()
                         )

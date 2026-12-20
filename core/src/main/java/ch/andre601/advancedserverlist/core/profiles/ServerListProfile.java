@@ -31,17 +31,15 @@ import ch.andre601.advancedserverlist.api.profiles.ProfileEntry;
 import ch.andre601.advancedserverlist.core.AdvancedServerList;
 import ch.andre601.advancedserverlist.core.interfaces.PluginLogger;
 import ch.andre601.expressionparser.ParseWarnCollector;
-import org.spongepowered.configurate.ConfigurationNode;
-import org.spongepowered.configurate.serialize.SerializationException;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
-public record ServerListProfile(int priority, String condition, ProfileEntry defaultProfile, List<ProfileEntry> profiles, String file){
+public record ServerListProfile(int priority, String condition,
+                                ProfileEntry defaultProfile, List<ProfileEntry> profiles){
     private static final Random random = new Random();
     
-    public boolean evalConditions(AdvancedServerList<?> core, GenericPlayer player, GenericServer server){
+    public boolean evalConditions(AdvancedServerList<?> core, GenericPlayer player, GenericServer server, String file){
         if(condition == null || condition.isEmpty())
             return true;
         
@@ -110,71 +108,5 @@ public record ServerListProfile(int priority, String condition, ProfileEntry def
         return !profilesValid && defaultProfile.isInvalid();
     }
     
-    public static class Builder{
-        
-        private final String fileName;
-        private final ConfigurationNode node;
-        private final int priority;
-        
-        private final PluginLogger logger;
-        
-        private String condition = null;
-        private List<ProfileEntry> profiles = new ArrayList<>();
-        private ProfileEntry defaultProfile = ProfileEntry.empty();
-        
-        private Builder(String fileName, ConfigurationNode node, PluginLogger logger){
-            this.fileName = fileName;
-            this.node = node;
-            this.priority = node.node("priority").getInt();
-            this.logger = logger;
-        }
-        
-        public static Builder resolve(String fileName, ConfigurationNode node, PluginLogger logger){
-            return new Builder(fileName, node, logger)
-                .resolveCondition()
-                .resolveProfiles()
-                .resolveDefaultProfile();
-        }
-        
-        private Builder resolveCondition(){
-            if(node == null)
-                throw new IllegalStateException("ConfigurationNode was null!");
-            
-            String condition = node.node("condition").getString();
-            if(condition == null || condition.isEmpty())
-                return this;
-            
-            this.condition = condition;
-            return this;
-        }
-        
-        private Builder resolveProfiles(){
-            if(node == null)
-                throw new IllegalStateException("ConfigurationNode was null!");
-            
-            try{
-                this.profiles = node.node("profiles").getList(ProfileEntry.class);
-            }catch(SerializationException ex){
-                logger.warn("Encountered a SerializationException while resolving the profiles entry for <white>%s</white>", ex, fileName);
-            }
-            
-            return this;
-        }
-        
-        private Builder resolveDefaultProfile(){
-            if(node == null)
-                throw new IllegalStateException("ConfigurationNode was null!");
-            
-            try{
-                this.defaultProfile = node.get(ProfileEntry.class);
-            }catch(SerializationException ex){
-                logger.warn("Encountered a SerializationException while resolving the global profile for <white>%s</white>", ex, fileName);
-            }
-            return this;
-        }
-        
-        public ServerListProfile build(){
-            return new ServerListProfile(this.priority, this.condition, this.defaultProfile, this.profiles, this.fileName);
-        }
-    }
+    public record Holder(String file, ServerListProfile profile){}
 }

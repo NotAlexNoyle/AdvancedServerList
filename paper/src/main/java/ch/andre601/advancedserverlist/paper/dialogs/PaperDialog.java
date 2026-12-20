@@ -24,20 +24,19 @@ import net.kyori.adventure.text.event.ClickEvent;
 import java.util.ArrayList;
 import java.util.List;
 
-@SuppressWarnings("UnstableApiUsage")
 public class PaperDialog implements IDialog<Dialog>{
     
     private final AdvancedServerList<?> core;
     private final String title;
-    private final ServerListProfile profile;
+    private final ServerListProfile.Holder holder;
     private final int profilesPosition;
     private final List<DialogBody> bodies;
     private final List<DialogInput> inputs;
     
-    private PaperDialog(AdvancedServerList<?> core, String title, ServerListProfile profile, int profilesPosition, List<DialogBody> bodies, List<DialogInput> inputs){
+    private PaperDialog(AdvancedServerList<?> core, String title, ServerListProfile.Holder holder, int profilesPosition, List<DialogBody> bodies, List<DialogInput> inputs){
         this.core = core;
         this.title = title;
-        this.profile = profile;
+        this.holder = holder;
         this.profilesPosition = profilesPosition;
         this.bodies = bodies;
         this.inputs = inputs;
@@ -60,7 +59,7 @@ public class PaperDialog implements IDialog<Dialog>{
                         <grey>Applying changes requires the use of <aqua>/asl reload""").toComponent())
                     .action(
                         DialogAction.customClick(
-                            (view, audience) -> handle(audience, view, profile, profilesPosition),
+                            (view, audience) -> handle(audience, view, holder, profilesPosition),
                             ClickCallback.Options.builder().build()
                         )
                     )
@@ -71,13 +70,13 @@ public class PaperDialog implements IDialog<Dialog>{
                         <grey>Any unsaved changes will be <red>lost</red>!
                         
                         <grey>Click the <green>Save changes</green> button to save your changes.""").toComponent())
-                    .action(DialogAction.staticAction(ClickEvent.runCommand("/asl profiles edit " + profile.file())))
+                    .action(DialogAction.staticAction(ClickEvent.runCommand("/asl profiles edit " + holder.file())))
                     .build()
             ))
         );
     }
     
-    private void handle(Audience audience, DialogResponseView view, ServerListProfile slp, int profilesPosition){
+    private void handle(Audience audience, DialogResponseView view, ServerListProfile.Holder holder, int profilesPosition){
         Float priority = view.getFloat(CmdProfiles.ProfileOption.PRIORITY.toDialogKey());
         String condition = view.getText(CmdProfiles.ProfileOption.CONDITION.toDialogKey());
         
@@ -127,6 +126,8 @@ public class PaperDialog implements IDialog<Dialog>{
         if(onlinePlayersCount != null && !onlinePlayersCount.isEmpty())
             builder.onlinePlayersCount(onlinePlayersCount);
         
+        ServerListProfile slp = holder.profile();
+        
         ProfileEntry entry = slp.defaultProfile();
         List<ProfileEntry> entries = slp.profiles();
         
@@ -142,36 +143,36 @@ public class PaperDialog implements IDialog<Dialog>{
         
         float newPriority = priority == null ? slp.priority() : priority;
         
-        if(core.fileHandler().saveProfile(slp.file(), (int)newPriority, condition, entries, entry)){
+        if(core.fileHandler().saveProfile(holder.file(), (int)newPriority, condition, entries, entry)){
             audience.sendMessage(ComponentParser.textFormatted(
                 "<grey>[<aqua>ASL</aqua>] <green>Successfully saved changes for <white>%s</white>!",
-                slp.file()
+                holder.file()
             ).toComponent());
         }else{
             audience.sendMessage(ComponentParser.textFormatted(
                 "<grey>[<red>ASL</red>] <red>Error while saving changes for <white>%s</white>! See console for details.",
-                slp.file()
+                holder.file()
             ).toComponent());
         }
     }
     
     public static class PaperDialogBuilder implements IDialogBuilder{
         
-        public static PaperDialogBuilder create(AdvancedServerList<?> core, String title, ServerListProfile profile, int profilesPosition){
-            return new PaperDialogBuilder(core, title, profile, profilesPosition);
+        public static PaperDialogBuilder create(AdvancedServerList<?> core, String title, ServerListProfile.Holder holder, int profilesPosition){
+            return new PaperDialogBuilder(core, title, holder, profilesPosition);
         }
         
         private final AdvancedServerList<?> core;
         private final String title;
-        private final ServerListProfile profile;
+        private final ServerListProfile.Holder holder;
         private final int profilesPosition;
         private final List<DialogBody> bodies = new ArrayList<>();
         private final List<DialogInput> inputs = new ArrayList<>();
         
-        private PaperDialogBuilder(AdvancedServerList<?> core, String title, ServerListProfile profile, int profilesPosition){
+        private PaperDialogBuilder(AdvancedServerList<?> core, String title, ServerListProfile.Holder holder, int profilesPosition){
             this.core = core;
             this.title = title;
-            this.profile = profile;
+            this.holder = holder;
             this.profilesPosition = profilesPosition;
         }
         
@@ -226,7 +227,7 @@ public class PaperDialog implements IDialog<Dialog>{
         
         @Override
         public PaperDialog build(){
-            return new PaperDialog(core, title, profile, profilesPosition, bodies, inputs);
+            return new PaperDialog(core, title, holder, profilesPosition, bodies, inputs);
         }
     }
 }
