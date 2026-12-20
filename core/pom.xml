@@ -161,7 +161,7 @@
             <scope>compile</scope>
         </dependency>
         <dependency>
-            <groupId>org.incendo</groupId>
+            <groupId>com.bergerkiller.incendo</groupId>
             <artifactId>cloud-minecraft-extras</artifactId>
             <version>${dependency.cloud-minecraft-extras}</version>
             <scope>compile</scope>

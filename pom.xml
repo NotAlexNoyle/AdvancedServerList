@@ -56,8 +56,8 @@
         <dependency.configurate-yaml>4.2.0</dependency.configurate-yaml>
         <!-- Cloud versions -->
         <dependency.cloud-annotations>2.1.0</dependency.cloud-annotations>
-        <dependency.cloud-paper>2.0.1</dependency.cloud-paper>
-        <dependency.cloud-velocity>2.0.1</dependency.cloud-velocity>
+        <dependency.cloud-paper>2.0.2-SNAPSHOT</dependency.cloud-paper>
+        <dependency.cloud-velocity>2.0.2-SNAPSHOT</dependency.cloud-velocity>
         <dependency.cloud-minecraft-extras>2.0.2-SNAPSHOT</dependency.cloud-minecraft-extras>
         <!-- Database stuff -->
         <dependency.hikaricp>7.1.0</dependency.hikaricp>

@@ -124,7 +124,7 @@
             <scope>compile</scope>
         </dependency>
         <dependency>
-            <groupId>org.incendo</groupId>
+            <groupId>com.bergerkiller.incendo</groupId>
             <artifactId>cloud-paper</artifactId>
             <version>${dependency.cloud-paper}</version>
             <scope>compile</scope>

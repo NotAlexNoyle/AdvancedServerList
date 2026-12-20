@@ -117,7 +117,7 @@
             <scope>compile</scope>
         </dependency>
         <dependency>
-            <groupId>org.incendo</groupId>
+            <groupId>com.bergerkiller.incendo</groupId>
             <artifactId>cloud-velocity</artifactId>
             <version>${dependency.cloud-velocity}</version>
             <scope>compile</scope>
