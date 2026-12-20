@@ -57,6 +57,10 @@
             <id>sonatype</id>
             <url>https://s01.oss.sonatype.org/content/repositories/snapshots/</url>
         </repository>
+        <repository>
+            <id>mg-dev</id>
+            <url>https://ci.mg-dev.eu/plugin/repository/everything/</url>
+        </repository>
     </repositories>
     
     <dependencies>
