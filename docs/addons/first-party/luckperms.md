@@ -29,7 +29,7 @@ To mitigate possible lag is the retrieved user data cached for 1 minute before b
 /// details | Example
     type: example
 
-```yaml title="is_admin.yml
+```yaml title="is_admin.yml"
 priority: 1
 condition: "${luckperms hasGroup admin}"
 
