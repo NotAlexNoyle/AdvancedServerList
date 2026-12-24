@@ -634,11 +634,13 @@ configVersion: 11
 
 There are certain files and folders that get created when certain events happen:
 
-- A `playercache.json` on shutdown, when the `storage -> type` option is set to `json`.
-- A `backups` folder containing old config.yml files.  
+-   A `playercache.json` on shutdown, when the `storage -> type` option is set to `json`.
+-   A `backups` folder containing old config.yml files.  
     This folder is created when AdvancedServerList migrates your old config to a new version. This allows you to transfer settings over in case the migration didn't work properly.  
     Each backup will have the name pattern `config-<date>.yml` with `<date>` being the date and time of when this file has been created.
-- A `libs` folder containing downloaded libraries. These libraries are only downloaded under specific circumstances (i.e. for supporting Database storage, or for supporting features that the Server/proxy doesn't provide libraries for already).
+-   A `libs` folder containing downloaded libraries. These libraries are only downloaded under specific circumstances (i.e. for supporting Database storage, or for supporting features that the Server/proxy doesn't provide libraries for already).
+-   A `fonts` folder containing additional folders with JSON files. Each file represents the width of characters for a specific font.
+    This is used for the Center functionalty of the MOTD option.
 
 ## 3. Creating your first profile { #creating-your-first-profile }
 
