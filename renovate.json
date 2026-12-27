@@ -32,10 +32,11 @@
       "matchPackageNames": [
         "ch.andre601.asl-api:api",
         "ch.andre601.asl-api:parent",
-        "ch.andre601.asl-api:platform-bukkit",
-        "ch.andre601.asl-api:platform-bungeecord",
+        "ch.andre601.asl-api:platform-paper",
         "ch.andre601.asl-api:platform-velocity",
-        "ch.andre601:ExpressionParser"
+        "ch.andre601:ExpressionParser",
+        "ch.andre601.universalvanishapi:paper",
+        "ch.andre601.universalvanishapi:velocity"
       ],
       "registryUrls": [
         "https://codeberg.org/api/packages/Andre601/maven"
@@ -125,12 +126,12 @@
       ]
     },
     {
-      "description": "Apply label for MkDocs",
+      "description": "Apply label for ProperDocs",
       "matchFileNames": [
         "requirements.txt"
       ],
       "addLabels": [
-        "PR Target/MkDocs"
+        "PR Target/ProperDocs"
       ]
     },
     {
