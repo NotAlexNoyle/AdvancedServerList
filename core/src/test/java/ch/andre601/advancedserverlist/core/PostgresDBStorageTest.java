@@ -4,27 +4,27 @@ import ch.andre601.advancedserverlist.core.profiles.handlers.players.Queries;
 import com.zaxxer.hikari.HikariConfig;
 import com.zaxxer.hikari.HikariDataSource;
 import org.flywaydb.core.api.FlywayException;
-import org.mariadb.jdbc.MariaDbDataSource;
+import org.postgresql.ds.PGSimpleDataSource;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
-import org.testcontainers.mariadb.MariaDBContainer;
+import org.testcontainers.postgresql.PostgreSQLContainer;
 
 import java.sql.SQLException;
 
 @Testcontainers
-public class MariaDBStorageTests extends AbstractDatabaseStorageTests{
+public class PostgresDBStorageTest extends AbstractDatabaseStorageTest{
     
     @Container
-    static MariaDBContainer database = new MariaDBContainer("mariadb:lts")
+    static final PostgreSQLContainer database = new PostgreSQLContainer("postgres:latest")
         .withDatabaseName("playercache")
         .withUsername("test")
         .withPassword("test");
     
     @Override
     protected void setupDatabase() throws SQLException, FlywayException{
-        logger.info("Setting up MariaDB Database...");
-        MariaDbDataSource source = new MariaDbDataSource();
-        source.setUrl(database.getJdbcUrl());
+        logger.info("Setting up PostgreSQL Database...");
+        PGSimpleDataSource source = new PGSimpleDataSource();
+        source.setURL(database.getJdbcUrl());
         source.setUser(database.getUsername());
         source.setPassword(database.getPassword());
         
@@ -35,11 +35,11 @@ public class MariaDBStorageTests extends AbstractDatabaseStorageTests{
         
         setupFlyway();
         
-        logger.info("MariaDB Database setup complete!");
+        logger.info("PostgreSQL Database setup complete!");
     }
     
     @Override
     protected Queries insertQuery(){
-        return Queries.INSERT_PLAYER_MYSQL;
+        return Queries.INSERT_PLAYER_POSTGRES;
     }
 }

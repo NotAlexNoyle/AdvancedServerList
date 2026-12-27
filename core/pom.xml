@@ -68,10 +68,6 @@
             <url>https://repo.william278.net/releases/</url>
         </repository>
         <repository>
-            <id>sonatype</id>
-            <url>https://s01.oss.sonatype.org/content/repositories/snapshots/</url>
-        </repository>
-        <repository>
             <id>codeberg</id>
             <url>https://codeberg.org/api/packages/Andre601/maven/</url>
         </repository>

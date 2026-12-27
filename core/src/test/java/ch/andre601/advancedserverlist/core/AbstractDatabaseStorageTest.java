@@ -19,7 +19,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
-public abstract class AbstractDatabaseStorageTests{
+public abstract class AbstractDatabaseStorageTest{
     
     protected final Logger logger = LoggerFactory.getLogger(getClass());
     protected HikariDataSource dataSource;
@@ -79,6 +79,8 @@ public abstract class AbstractDatabaseStorageTests{
         if(players.isEmpty())
             logger.info("No players retrieved.");
         
+        logger.info("Retrieved {} player(s) from Database:", players.size());
+        players.forEach(player -> logger.info(player.toString()));
         return players;
     }
     

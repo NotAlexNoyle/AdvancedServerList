@@ -77,7 +77,7 @@
         "com.alessiodp.libby:libby-velocity"
       ],
       "registryUrls": [
-        "https://s01.oss.sonatype.org/content/repositories/snapshots/"
+        "https://repo.alessiodp.com/snapshots"
       ]
     },
     {
