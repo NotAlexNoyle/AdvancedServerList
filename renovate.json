@@ -90,21 +90,12 @@
       "allowedVersions": "!/2\\.0\\.0-SNAPSHOT$/"
     },
     {
-      "description": "Apply label for Bukkit platform",
+      "description": "Apply label for Paper platform",
       "matchFileNames": [
-        "bukkit/pom.xml"
+        "paper/pom.xml"
       ],
       "addLabels": [
-        "PR Target/Bukkit"
-      ]
-    },
-    {
-      "description": "Apply label for BungeeCord platform",
-      "matchFileNames": [
-        "bungeecord/pom.xml"
-      ],
-      "addLabels": [
-        "PR Target/BungeeCord"
+        "PR Target/Paper"
       ]
     },
     {
