@@ -83,6 +83,6 @@ public interface GenericEventWrapper<F, P extends GenericPlayer>{
     GenericServer createServer(int playersOnline, int playersMax, String host);
     
     default String resolveHost(InetSocketAddress address){
-        return address == null ? null : address.getHostString();
+        return address == null ? "" : address.getHostString();
     }
 }
