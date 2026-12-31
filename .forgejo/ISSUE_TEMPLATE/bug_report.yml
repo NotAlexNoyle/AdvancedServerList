@@ -1,5 +1,7 @@
 name: Bug Report
 description: Report an issue with the plugin
+labels:
+  - "Issue Type/Bug"
 
 body:
   - type: markdown
