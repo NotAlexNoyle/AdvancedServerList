@@ -1,5 +1,7 @@
 name: Feature Request
 description: Suggest a new feature for the plugin
+labels:
+  - "Issue Type/Enhancement"
 
 body:
   - type: markdown
